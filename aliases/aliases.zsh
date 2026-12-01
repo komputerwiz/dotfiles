@@ -6,6 +6,8 @@ alias lal='ls -ahlF'
 alias ll='ls -hlF'
 alias lla='ls -ahlF'
 
+alias v="$EDITOR"
+
 # }}}
 # git {{{
 

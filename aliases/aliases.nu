@@ -5,6 +5,8 @@ alias lal = ls -al
 alias ll = ls -l
 alias lla = ls -al
 
+alias v = ^$env.EDITOR
+
 # }}}
 # git {{{
 

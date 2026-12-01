@@ -61,9 +61,7 @@ bindkey '^ ' autosuggest-accept
 
 ### ALIASES ###
 
-# NOTE: aliases handled by atuin and/or aliases modules
-
-alias v="$EDITOR"
+# NOTE: aliases handled by aliases modules
 
 ### FUNCTIONS ###
 

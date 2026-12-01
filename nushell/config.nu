@@ -197,7 +197,5 @@ $env.config.show_banner = false
 $env.LS_COLORS = (vivid generate solarized-dark | str trim)
 
 # Aliases
-# NOTE: Eventually, Atuin will provide alias sync for nushell.
-#       In the meantime, use aliases module in dotfiles
 
-alias v = ^$env.EDITOR
+# NOTE: aliases handled by aliases module
