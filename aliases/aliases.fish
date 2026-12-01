@@ -1,63 +1,66 @@
 # system {{{
 
-alias l='ls -F'
-alias la='ls -aF'
-alias lal='ls -ahlF'
-alias ll='ls -hlF'
-alias lla='ls -ahlF'
+alias ls 'ls -F'
+
+abbr la -- ls -a
+abbr lal -- ls -alh
+abbr ll -- ls -lh
+abbr lla -- ls -alh
+
+abbr v -- $EDITOR
 
 # }}}
 # git {{{
 
-alias g='git'
-alias ga='git add'
-alias gaa='git add --all'
-alias gb='git branch'
-alias gbd='git branch --delete'
-alias gbl='git blame -b -w -C -C -C'
-alias gbs='git bisect'
-alias gbsb='git bisect bad'
-alias gbsg='git bisect good'
-alias gbsr='git bisect reset'
-alias gbss='git bisect start'
-alias gc='git commit -v'
-alias gca='git commit -v --amend'
-alias gcan='git commit -v --amend --no-edit'
-alias gcp='git cherry-pick'
-alias gcpa='git cherry-pick --abort'
-alias gcpc='git cherry-pick --continue'
-alias gd='git diff'
-alias gdca='git diff --cached'
-alias gdt='git difftool'
-alias gf='git fetch'
-alias gfa='git fetch --all --prune --jobs=10'
-alias gg='git log --pretty=oneline-detailed --graph --all --decorate --date=iso'
-alias gl='git pull'
-alias gls='git log --stat'
-alias glsp='git log --stat -p'
-alias gm='git merge'
-alias gma='git merge --abort'
-alias gmc='git merge --continue'
-alias gp='git push'
-alias gpf='git push --force-with-lease'
-alias grb='git rebase'
-alias grba='git rebase --abort'
-alias grbc='git rebase --continue'
-alias grbi='git rebase --interactive'
-alias grbs='git rebase --skip'
-alias grm='git rm'
-alias grmc='git rm --cached'
-alias grs='git restore --staged'
-alias gst='git status'
-alias gsta='git stash push'
-alias gstd='git stash drop'
-alias gstl='git stash list'
-alias gstp='git stash pop'
-alias gsts='git stash show --text'
-alias gsw='git switch'
-alias gswc='git switch --create'
-alias gy='git apply'
-alias gyr='git apply --reverse'
+abbr --add g -- git
+abbr --add ga -- git add
+abbr --add gaa -- git add --all
+abbr --add gb -- git branch
+abbr --add gbd -- git branch --delete
+abbr --add gbl -- git blame -b -w -C -C -C
+abbr --add gbs -- git bisect
+abbr --add gbsb -- git bisect bad
+abbr --add gbsg -- git bisect good
+abbr --add gbsr -- git bisect reset
+abbr --add gbss -- git bisect start
+abbr --add gc -- git commit -v
+abbr --add gca -- git commit -v --amend
+abbr --add gcan -- git commit -v --amend --no-edit
+abbr --add gcp -- git cherry-pick
+abbr --add gcpa -- git cherry-pick --abort
+abbr --add gcpc -- git cherry-pick --continue
+abbr --add gd -- git diff
+abbr --add gdca -- git diff --cached
+abbr --add gdt -- git difftool
+abbr --add gf -- git fetch
+abbr --add gfa -- git fetch --all --prune --jobs=10
+abbr --add gg -- git log --pretty=oneline-detailed --graph --all --decorate --date=iso
+abbr --add gl -- git pull
+abbr --add gls -- git log --stat
+abbr --add glsp -- git log --stat -p
+abbr --add gm -- git merge
+abbr --add gma -- git merge --abort
+abbr --add gmc -- git merge --continue
+abbr --add gp -- git push
+abbr --add gpf -- git push --force-with-lease
+abbr --add grb -- git rebase
+abbr --add grba -- git rebase --abort
+abbr --add grbc -- git rebase --continue
+abbr --add grbi -- git rebase --interactive
+abbr --add grbs -- git rebase --skip
+abbr --add grm -- git rm
+abbr --add grmc -- git rm --cached
+abbr --add grs -- git restore --staged
+abbr --add gst -- git status
+abbr --add gsta -- git stash push
+abbr --add gstd -- git stash drop
+abbr --add gstl -- git stash list
+abbr --add gstp -- git stash pop
+abbr --add gsts -- git stash show --text
+abbr --add gsw -- git switch
+abbr --add gswc -- git switch --create
+abbr --add gy -- git apply
+abbr --add gyr -- git apply --reverse
 
 # }}}
 
