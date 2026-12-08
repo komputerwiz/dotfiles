@@ -263,6 +263,12 @@ btop = "~/.config/btop"
 btop = "~/.config/bpytop"
 
 # }}}
+# claude code {{{
+
+[claude.files]
+"claude-code/global-preferences.md" = "~/.claude/CLAUDE.md"
+
+# }}}
 # direnv {{{
 
 [direnv.files]

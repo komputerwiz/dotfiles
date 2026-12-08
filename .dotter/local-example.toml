@@ -42,6 +42,7 @@ packages = [
 	# "atuin",
 	# "btop",
 	# "bpytop",
+	# "claude",
 	# "direnv",
 	# "dolphinsay",             # wrapper script for cowsay
 	# "dolphinsay-greet",       # show a random dolphin thought on interactive shell
