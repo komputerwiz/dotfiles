@@ -8,6 +8,16 @@
 #    /etc/zlogout   +  ~/.zlogout
 
 
+### PATH FIXUP (macOS) ###
+
+# /etc/zprofile runs path_helper *after* ~/.zshenv, which moves the system directories (/usr/bin, ...) ahead of
+# everything .zshenv added (Homebrew, cargo, ...). Re-apply env.d and drop the duplicates, keeping the first (front) entry.
+if [[ "$OSTYPE" == darwin* ]]; then
+  for file in "$HOME"/.zsh/env.d/*.zsh(N); do source "$file"; done
+  typeset -U path
+fi
+
+
 ### LOAD ADDITIONAL LOCAL FILES ###
 
 for file in "$HOME"/.zsh/profile.d/*.zsh(N); do source "$file"; done

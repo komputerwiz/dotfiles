@@ -14,7 +14,7 @@ function fish_greeting
 
 	set message (fortune "$fish_greetings_dir")
 
-	if type -q cowsay
+	if type -q dolphinsay
 		if type -q lolcat
 			echo "$message" | dolphinsay -r | lolcat
 		else

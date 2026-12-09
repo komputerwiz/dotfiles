@@ -476,6 +476,7 @@ depends = ["updater"]
 [rustup.files]
 "rustup/update.sh" = "~/.config/update.d/80-rustup.sh"
 "rustup/env.bash" = { target = "~/.config/bash/env.d/80-rustup.sh", type = "template", if = "dotter.packages.bash" }
+"rustup/env.fish" = { target = "~/.config/fish/conf.d/80-rustup.fish", type = "template", if = "dotter.packages.fish" }
 "rustup/env.zsh" = { target = "~/.zsh/env.d/80-rustup.zsh", type = "template", if = "dotter.packages.zsh" }
 
 [rustup.variables]

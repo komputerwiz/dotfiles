@@ -38,22 +38,7 @@ bindkey "\e[F" end-of-line
 bindkey "$terminfo[kdch1]" delete-char-or-list
 
 
-# fix issue with vi-mode and history-substring-search
-# see https://github.com/robbyrussell/oh-my-zsh/issues/2735
-
-# bind k and j for VI mode
-#bindkey -M vicmd 'k' history-substring-search-up
-#bindkey -M vicmd 'j' history-substring-search-down
-
-# bind UP and DOWN arrow keys
-bindkey "$terminfo[kcuu1]" history-substring-search-up
-bindkey "$terminfo[kcud1]" history-substring-search-down
-bindkey "$terminfo[cuu1]" history-substring-search-up
-bindkey "$terminfo[cud1]" history-substring-search-down
-bindkey "$terminfo[cuu]" history-substring-search-up
-bindkey "$terminfo[cud]" history-substring-search-down
-bindkey "\e[A" history-substring-search-up
-bindkey "\e[B" history-substring-search-down
+# NOTE: Up/Down (history search) are bound by atuin: see rc.d/90-atuin.zsh
 
 # autosuggest
 bindkey '^ ' autosuggest-accept
@@ -73,29 +58,6 @@ git-gc-aggressive () {
     git prune
 }
 
-# system-independent way of copying stdin to the clipboard
-__copy_to_clipboard() {
-    if [ "$(uname)" == "Darwin" ]; then
-        pbcopy
-    elif [ "$(expr substr $(uname -s) 1 5)" == "Linux" ]; then
-        if [ -z "$(which xsel)" ]; then
-          xsel -b
-        elif [ -z "$(which xclip)" ]; then
-          xclip -selection CLIPBOARD
-        else
-          echo "Unable to copy to clipboard: xsel nor xclip is installed." >&2
-          cat
-        fi
-    else
-        cat
-    fi
-}
-
-# perform a hash of the string in the given argument and copy it to the clipboard
-copy_hash() {
-    echo -n "$2" | openssl dgst "-$1" | cut -d ' ' -f 2 | awk '{printf("%s",$0);}' | __copy_to_clipboard
-}
-
 # Perform a given command in each git repository in the current directory.
 each_repo() {
     ROOT_PWD="$(pwd)"
@@ -106,10 +68,8 @@ each_repo() {
         fi
         cd "$REPO"
         echo "\n$REPO"
-        if eval "$@"; then
-            # command succeeded
-        else
-            echo -e "\e31mfailure to execute in $REPO"
+        if ! eval "$@"; then
+            echo -e "\e[31mfailure to execute in $REPO\e[0m"
         fi
         cd "$ROOT_PWD"
     done

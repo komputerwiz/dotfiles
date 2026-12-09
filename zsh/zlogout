@@ -8,11 +8,6 @@
 # -> /etc/zlogout   +  ~/.zlogout
 
 
-### AUTOMATIC UPDATES ###
-
-[ -x "$HOME/.config/dotfiles/update.sh" ] && "$HOME/.config/dotfiles/update.sh"
-
-
 ### LOAD ADDITIONAL LOCAL FILES ###
 
 for file in "$HOME"/.zsh/logout.d/*.zsh(N); do source "$file"; done
