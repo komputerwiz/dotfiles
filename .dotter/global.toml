@@ -48,6 +48,7 @@ editor = "vim"
 #
 # 80 - misc software and plugins
 #
+# - claude
 # - rustup
 # - tt
 # - vim
@@ -267,6 +268,7 @@ btop = "~/.config/bpytop"
 
 [claude.files]
 "claude-code/global-preferences.md" = "~/.claude/CLAUDE.md"
+"claude-code/update.sh" = "~/.config/update.d/80-claude.sh"
 
 # }}}
 # direnv {{{

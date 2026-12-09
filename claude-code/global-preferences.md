@@ -57,6 +57,10 @@ indent_size = 2
 - Documentation comments should be placed on separate lines rather than inline with the code
 - Use 120 characters as a maximum line length: this is more of a guideline than a hard limit
 
+## Rust
+
+- **Cargo registry** is at `~/.local/opt/cargo/registry` (non-standard location). When searching for third-party crate source files or checking crate usage, look here instead of `~/.cargo/registry`.
+
 ## C++
 
 Follow these conventions when writing or editing C++:
