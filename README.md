@@ -45,7 +45,7 @@ mise exec -- dotter deploy
 ## How zsh plugins and shell init are wired
 
 - Plugin bundle lists (antidote syntax) are dropped into `~/.zsh/bundles.d/*.txt`, one file per package, and loaded in
-  file name order (`00-` first, `80-` last). They are compiled into `~/.cache/antidote/plugins.zsh`, which is rebuilt
+  file name order (`00-` first, `99-` last). They are compiled into `~/.cache/antidote/plugins.zsh`, which is rebuilt
   automatically when a list is added, removed or changed; delete it to force a rebuild.
 - Several init files (`brew shellenv`, atuin, starship, tt completions, zoxide, direnv) embed the tool's generated init
   output when dotter renders them, saving a subprocess per shell start. They fall back to running the tool at shell
@@ -61,17 +61,3 @@ mise exec -- dotter deploy
   one-line `include_template` of `greeting.bash`.)
 - The zsh `history-substring-search` plugin and its Up/Down bindings are only deployed when the `atuin` package is *not*
   enabled; atuin owns those keys otherwise.
-
-## Notes for future testing
-
-- dotter 0.13.5 does not actually fall back to `.dotter/<hostname>.toml` when `local.toml` is missing: it logs
-  "using <fqdn>.toml instead" and then fails with "load local config .dotter/local.toml: file not found".
-  Hence the `local.toml` symlink. Retest on newer dotter versions; if it works, drop the symlink.
-- Untested alternative: a tiny untracked `local.toml` containing only `includes = [".dotter/hosts/<name>.toml"]`.
-  Need to confirm that packages and variables defined in an included file are honored.
-- `default_target_type` (a local-config `[settings]` option) cannot make symlinks the default here: directories that
-  contain a template rely on the `automatic` default, and table-form targets reject `type = "automatic"`. Retest on newer
-  dotter versions.
-- dotter is installed by mise from GitHub releases (`github:SuperCuber/dotter`). On a platform where mise can't match a
-  release asset (the 0.13.5 release has macOS arm64, Linux x86-64/arm64 and Windows only), build it from source and put
-  it on `PATH`. To bump the version, edit `mise.toml`.
