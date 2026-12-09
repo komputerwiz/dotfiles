@@ -1,0 +1,2 @@
+# must be loaded after syntax highlighting (80-core.txt)
+zsh-users/zsh-history-substring-search

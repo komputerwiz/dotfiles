@@ -14,13 +14,24 @@ function fish_greeting
 
 	set message (fortune "$fish_greetings_dir")
 
-	if type -q dolphinsay
-		if type -q lolcat
-			echo "$message" | dolphinsay -r | lolcat
-		else
-			echo "$message" | dolphinsay -r
-		end
-	else
+	if not type -q dolphinsay
 		echo "$message"
+		return
+	end
+
+{{#if greeting_lolcat}}
+	if type -q lolcat
+		echo "$message" | dolphinsay -r | lolcat
+		return
+	end
+
+{{/if}}
+	if set -q NO_COLOR
+		echo "$message" | dolphinsay -r
+	else
+		# a random color from the terminal's own palette (red..cyan) follows the theme, so it stays legible
+		set_color (random choice red green yellow blue magenta cyan)
+		echo "$message" | dolphinsay -r
+		set_color normal
 	end
 end

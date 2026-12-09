@@ -154,6 +154,9 @@ depends = ["updater"]
 [zsh.files]
 "zsh/antidoterc" = "~/.zsh/antidoterc"
 "zsh/bundles.d" = "~/.zsh/bundles.d"
+# fallback for Up/Down history search when atuin isn't used
+"zsh/history-substring-search.txt" = { target = "~/.zsh/bundles.d/85-history-substring-search.txt", type = "symbolic", if = "(not dotter.packages.atuin)" }
+"zsh/history-substring-search.zsh" = { target = "~/.zsh/rc.d/20-history-substring-search.zsh", type = "symbolic", if = "(not dotter.packages.atuin)" }
 "zsh/plugins" = "~/.zsh/plugins"
 #"zsh/themes" = "~/.zsh/themes"
 "zsh/update.zsh" = "~/.config/update.d/60-zsh.zsh"
@@ -289,12 +292,16 @@ btop = "~/.config/bpytop"
 [dolphinsay-greet]
 depends = ["dolphinsay"]
 
+[dolphinsay-greet.variables]
+# pipe the greeting through lolcat (rainbow colors) instead of one random terminal palette color
+greeting_lolcat = false
+
 [dolphinsay-greet.files]
 "dolphinsay/text/clothing" = { target = "~/.config/dolphinsay/text/clothing", type = "symbolic" }
 "dolphinsay/text/sayings" = { target = "~/.config/dolphinsay/text/sayings", type = "symbolic" }
-"dolphinsay/greeting.bash" = { target = "~/.config/bash/rc.d/99-dolphinsay-greet.sh", type = "symbolic", if = "dotter.packages.bash" }
-"dolphinsay/fish_greeting.fish" = { target = "~/.config/fish/functions/fish_greeting.fish", type = "symbolic", if = "dotter.packages.fish" }
-"dolphinsay/greeting.zsh" = { target = "~/.zsh/rc.d/99-dolphinsay-greet.zsh", type = "symbolic", if = "dotter.packages.zsh" }
+"dolphinsay/greeting.bash" = { target = "~/.config/bash/rc.d/99-dolphinsay-greet.sh", type = "template", if = "dotter.packages.bash" }
+"dolphinsay/fish_greeting.fish" = { target = "~/.config/fish/functions/fish_greeting.fish", type = "template", if = "dotter.packages.fish" }
+"dolphinsay/greeting.zsh" = { target = "~/.zsh/rc.d/99-dolphinsay-greet.zsh", type = "template", if = "dotter.packages.zsh" }
 
 [dolphinsay-greet-nsfw.files]
 "dolphinsay/text/nsfw" = { target = "~/.config/dolphinsay/text/nsfw", type = "symbolic" }

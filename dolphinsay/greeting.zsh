@@ -1,1 +1,1 @@
-greeting.bash
+{{include_template "dolphinsay/greeting.bash"}}

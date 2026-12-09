@@ -50,6 +50,15 @@ mise exec -- dotter deploy
 - `homebrew/init.*` embeds the output of `brew shellenv` when dotter renders the template (a subprocess saved on every
   shell start). Redeploy after changing the Homebrew prefix.
 
+## Migration notes
+
+- Hosts deployed before the greeting became a template may have a stale `~/.zsh/rc.d/99-dolphinsay-greet.zsh` symlink
+  that points at `dolphinsay/greeting.bash`. Dotter refuses to replace it ("doesn't point at source"); remove that one
+  symlink and redeploy. (Dotter can't render a template whose source is a repo symlink either, so `greeting.zsh` is a
+  one-line `include_template` of `greeting.bash`.)
+- The zsh `history-substring-search` plugin and its Up/Down bindings are only deployed when the `atuin` package is *not*
+  enabled; atuin owns those keys otherwise.
+
 ## Notes for future testing
 
 - dotter 0.13.5 does not actually fall back to `.dotter/<hostname>.toml` when `local.toml` is missing: it logs

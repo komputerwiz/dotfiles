@@ -8,5 +8,3 @@ ohmyzsh/ohmyzsh path:plugins/sudo
 # must be loaded before syntax highlighting
 zsh-users/zsh-autosuggestions
 zsh-users/zsh-syntax-highlighting
-# must be loaded after syntax highlighting
-zsh-users/zsh-history-substring-search
