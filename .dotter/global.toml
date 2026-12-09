@@ -59,6 +59,10 @@ editor = "vim"
 # - starship (loading)
 # - zoxide (loading)
 #
+# 95 - re-render dotfiles that embed generated tool output (baked shell init)
+#
+# - dotfiles (redeploy)
+#
 # }}}
 
 # update script {{{
@@ -66,6 +70,7 @@ editor = "vim"
 [updater.files]
 "update.sh" = "~/.local/bin/update.sh"
 "pull-and-deploy.sh" = "~/.config/update.d/30-dotfiles.sh"
+"redeploy.sh" = "~/.config/update.d/95-dotfiles-redeploy.sh"
 
 # }}}
 
@@ -252,9 +257,9 @@ depends = ["updater"]
 [atuin.files]
 "atuin/config.toml" = "~/.config/atuin/config.toml"
 "atuin/update.sh" = "~/.config/update.d/60-atuin.sh"
-"atuin/init.bash" = { target = "~/.config/bash/rc.d/90-atuin.sh", type = "symbolic", if = "dotter.packages.bash" }
-"atuin/init.fish" = { target = "~/.config/fish/conf.d/90-atuin.fish", type = "symbolic", if = "dotter.packages.fish" }
-"atuin/init.zsh" = { target = "~/.zsh/rc.d/90-atuin.zsh", type = "symbolic", if = "dotter.packages.zsh" }
+"atuin/init.bash" = { target = "~/.config/bash/rc.d/90-atuin.sh", type = "template", if = "dotter.packages.bash" }
+"atuin/init.fish" = { target = "~/.config/fish/conf.d/90-atuin.fish", type = "template", if = "dotter.packages.fish" }
+"atuin/init.zsh" = { target = "~/.zsh/rc.d/90-atuin.zsh", type = "template", if = "dotter.packages.zsh" }
 
 # }}}
 # btop / bpytop {{{
@@ -277,8 +282,8 @@ btop = "~/.config/bpytop"
 
 [direnv.files]
 "direnv/config.toml" = "~/.config/direnv/config.toml"
-"direnv/init.bash" = { target = "~/.config/bash/rc.d/50-direnv.sh", type = "symbolic", if = "dotter.packages.bash" }
-"direnv/init.fish" = { target = "~/.config/fish/conf.d/direnv.fish", type = "symbolic", if = "dotter.packages.fish" }
+"direnv/init.bash" = { target = "~/.config/bash/rc.d/50-direnv.sh", type = "template", if = "dotter.packages.bash" }
+"direnv/init.fish" = { target = "~/.config/fish/conf.d/direnv.fish", type = "template", if = "dotter.packages.fish" }
 "direnv/bundle.txt" = { target = "~/.zsh/bundles.d/50-direnv.txt", type = "symbolic", if = "dotter.packages.zsh" }
 
 # }}}
@@ -470,9 +475,9 @@ cargo_home = "$HOME/.local/opt/cargo"
 
 [starship.files]
 "starship/config.toml" = "~/.config/starship.toml"
-"starship/init.bash" = { target = "~/.config/bash/rc.d/90-starship.sh", type = "symbolic", if = "dotter.packages.bash" }
-"starship/init.fish" = { target = "~/.config/fish/conf.d/90-starship.fish", type = "symbolic", if = "dotter.packages.fish" }
-"starship/init.zsh" = { target = "~/.zsh/rc.d/90-starship.zsh", type = "symbolic", if = "dotter.packages.zsh" }
+"starship/init.bash" = { target = "~/.config/bash/rc.d/90-starship.sh", type = "template", if = "dotter.packages.bash" }
+"starship/init.fish" = { target = "~/.config/fish/conf.d/90-starship.fish", type = "template", if = "dotter.packages.fish" }
+"starship/init.zsh" = { target = "~/.zsh/rc.d/90-starship.zsh", type = "template", if = "dotter.packages.zsh" }
 
 [starship-updater]
 depends = ["starship", "updater"]
@@ -503,9 +508,9 @@ depends = ["starship", "updater"]
 
 [tt.files]
 "tt/config.toml" = "~/.config/tt/config.toml"
-"tt/init.bash" = { target = "~/.config/bash/rc.d/80-tt.sh", type = "symbolic", if = "dotter.packages.bash" }
-"tt/init.fish" = { target = "~/.config/fish/conf.d/80-tt.fish", type = "symbolic", if = "dotter.packages.fish" }
-"tt/init.zsh" = { target = "~/.zsh/rc.d/80-tt.zsh", type = "symbolic", if = "dotter.packages.zsh" }
+"tt/init.bash" = { target = "~/.config/bash/rc.d/80-tt.sh", type = "template", if = "dotter.packages.bash" }
+"tt/init.fish" = { target = "~/.config/fish/conf.d/80-tt.fish", type = "template", if = "dotter.packages.fish" }
+"tt/init.zsh" = { target = "~/.zsh/rc.d/80-tt.zsh", type = "template", if = "dotter.packages.zsh" }
 
 # }}}
 # vim {{{

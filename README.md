@@ -47,8 +47,11 @@ mise exec -- dotter deploy
 - Plugin bundle lists (antidote syntax) are dropped into `~/.zsh/bundles.d/*.txt`, one file per package, and loaded in
   file name order (`00-` first, `80-` last). They are compiled into `~/.cache/antidote/plugins.zsh`, which is rebuilt
   automatically when a list is added, removed or changed; delete it to force a rebuild.
-- `homebrew/init.*` embeds the output of `brew shellenv` when dotter renders the template (a subprocess saved on every
-  shell start). Redeploy after changing the Homebrew prefix.
+- Several init files (`brew shellenv`, atuin, starship, tt completions, zoxide, direnv) embed the tool's generated init
+  output when dotter renders them, saving a subprocess per shell start. They fall back to running the tool at shell
+  start if it wasn't installed at deploy time. Updates redeploy at the end (`redeploy.sh`, priority 95), so the baked
+  output follows tool upgrades. After installing one of these tools by hand, run `dotter deploy` once.
+- `mise activate` is deliberately *not* baked: its output contains the `PATH` of whoever generated it.
 
 ## Migration notes
 
