@@ -42,6 +42,14 @@ mise exec -- dotter deploy
   `template`; only plain-string targets get automatic template detection (any file containing `{{`). Escape literal
   braces in such files as `\{{`.
 
+## How zsh plugins and shell init are wired
+
+- Plugin bundle lists (antidote syntax) are dropped into `~/.zsh/bundles.d/*.txt`, one file per package, and loaded in
+  file name order (`00-` first, `80-` last). They are compiled into `~/.cache/antidote/plugins.zsh`, which is rebuilt
+  automatically when a list is added, removed or changed; delete it to force a rebuild.
+- `homebrew/init.*` embeds the output of `brew shellenv` when dotter renders the template (a subprocess saved on every
+  shell start). Redeploy after changing the Homebrew prefix.
+
 ## Notes for future testing
 
 - dotter 0.13.5 does not actually fall back to `.dotter/<hostname>.toml` when `local.toml` is missing: it logs
