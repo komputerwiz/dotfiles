@@ -32,8 +32,6 @@ editor = "vim"
 # 40 - runtime version managers
 #
 # - mise
-# - n
-# - rbenv
 #
 # 50 - user package managers
 #
@@ -394,20 +392,6 @@ depends = ["updater"]
 mpv = "~/.config/mpv"
 
 # }}}
-# n {{{
-
-[n]
-depends = ["updater"]
-
-[n.files]
-"n/update.sh" = "~/.config/update.d/40-n.sh"
-"n/env.bash" = { target = "~/.config/bash/env.d/40-n.sh", type = "template", if = "dotter.packages.bash" }
-"n/env.zsh" = { target = "~/.zsh/env.d/40-n.zsh", type = "template", if = "dotter.packages.zsh" }
-
-[n.variables]
-n_prefix = "$HOME/.local/opt/n"
-
-# }}}
 # neovide {{{
 
 [neovide]
@@ -450,22 +434,6 @@ nvim_shell = "/bin/bash"
 [pyv.files]
 "pyv/fish" = { target = "~/.config/fish", type = "symbolic", if = "dotter.packages.fish" }
 "pyv/zsh" = { target = "~/.zsh", type = "symbolic", if = "dotter.packages.zsh" }
-
-# }}}
-# rbenv {{{
-
-[rbenv]
-depends = ["updater"]
-
-[rbenv.files]
-"rbenv/update.sh" = "~/.config/update.d/40-rbenv.sh"
-"rbenv/env.bash" = { target = "~/.config/bash/env.d/40-rbenv.sh", type = "template", if = "dotter.packages.bash" }
-"rbenv/init.bash" = { target = "~/.config/bash/rc.d/40-rbenv.sh", type = "symbolic", if = "dotter.packages.bash" }
-"rbenv/init.fish" = { target = "~/.config/fish/conf.d/40-rbenv.fish", type = "symbolic", if = "dotter.packages.fish" }
-"rbenv/init.zsh" = { target = "~/.zsh/plugins.d/rbenv.zsh", type = "symbolic", if = "dotter.packages.zsh" }
-
-[rbenv.variables]
-rbenv_root = "$HOME/.local/opt/rbenv"
 
 # }}}
 # rustup {{{

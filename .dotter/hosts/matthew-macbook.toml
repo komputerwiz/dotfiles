@@ -60,13 +60,11 @@ packages = [
 	# "latex",
 	"mise",
 	# "mpv",
-	# "n",
 	"neovide",
 	"npm",
 	"nvim",
 	# "php-dev",
 	"pyv",
-	# "rbenv",
 	"rustup",
 	"ssh",
 	"starship",
@@ -95,10 +93,8 @@ editor = "nvim"
 # duplicity_target_url = "..."
 ghostty_command = "/opt/homebrew/bin/fish"
 # ghostty_font_size = 12
-# n_prefix = "$HOME/.local/opt/n"
 nvim_python3 = "~/.local/share/pyv/nvim3/bin/python"
 # nvim_ruby = "/usr/bin/neovim-ruby-host"
 nvim_shell = "/opt/homebrew/bin/fish"
-# rbenv_root = "$HOME/.local/opt/rbenv"
 # rustup_home = "$HOME/.local/opt/rustup"
 zoxide_command = "cd"

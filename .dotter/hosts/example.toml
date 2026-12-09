@@ -60,13 +60,11 @@ packages = [
 	# "latex",
 	# "mise",
 	# "mpv",
-	# "n",
 	# "neovide",
 	# "npm",
 	# "nvim",
 	# "php-dev",
 	# "pyv",
-	# "rbenv",
 	# "rustup",
 	# "ssh",
 	# "starship",
@@ -96,10 +94,8 @@ packages = [
 # ghostty_command = "/usr/bin/fish"
 # ghostty_font_size = 12
 # homebrew_greedy_updates = false
-# n_prefix = "$HOME/.local/opt/n"
 # nvim_python3 = "/usr/bin/python3"
 # nvim_ruby = "/usr/bin/neovim-ruby-host"
 # nvim_shell = "/bin/bash"
-# rbenv_root = "$HOME/.local/opt/rbenv"
 # rustup_home = "$HOME/.local/opt/rustup"
 # zoxide_command = "z"
