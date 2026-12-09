@@ -7,6 +7,8 @@ These dotfiles are managed using [dotter](https://github.com/SuperCuber/dotter) 
 I wouldn't recommend this unless you are me, but here's how it works:
 
 ```bash
+# 0. install mise (https://mise.jdx.dev); it provides the pinned dotter version
+
 # 1. clone this repo into your home directory
 git clone https://github.com/komputerwiz/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
@@ -24,8 +26,9 @@ ln -s hosts/$(hostname -s).toml .dotter/local.toml
 cp .dotter/secrets-example.toml .dotter/secrets.toml
 vim .dotter/secrets.toml
 
-# 3. put the files where they belong
-dotter
+# 3. put the files where they belong (dotter itself is pinned in mise.toml)
+mise trust && mise install
+mise exec -- dotter deploy
 ```
 
 ## Tips
@@ -48,3 +51,6 @@ dotter
 - `default_target_type` (a local-config `[settings]` option) cannot make symlinks the default here: directories that
   contain a template rely on the `automatic` default, and table-form targets reject `type = "automatic"`. Retest on newer
   dotter versions.
+- dotter is installed by mise from GitHub releases (`github:SuperCuber/dotter`). On a platform where mise can't match a
+  release asset (the 0.13.5 release has macOS arm64, Linux x86-64/arm64 and Windows only), build it from source and put
+  it on `PATH`. To bump the version, edit `mise.toml`.

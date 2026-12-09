@@ -1,2 +1,2 @@
-[env]
-_.path = '.dotter/bin'
+[tools]
+"github:SuperCuber/dotter" = "0.13.5"
