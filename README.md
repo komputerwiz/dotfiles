@@ -34,6 +34,7 @@ mise exec -- dotter deploy
 ## Tips
 
 - `dotter deploy --dry-run -v` shows what would change (and diffs) without touching anything.
+- `mise run lint` runs shellcheck over the tracked shell scripts (dotter templates are skipped).
 - `dotter watch` redeploys on every change in the repo; handy while editing templates.
 - `dotter -p <<<'variables.ghostty_font_size = 16'` overrides variables for a single run.
 - `.dotter/pre_deploy.sh` warns about enabled packages whose program is missing from `PATH`; extend its list when adding packages.

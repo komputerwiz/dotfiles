@@ -1,2 +1,3 @@
 [tools]
 "github:SuperCuber/dotter" = "0.13.5"
+shellcheck = "0.12.0"

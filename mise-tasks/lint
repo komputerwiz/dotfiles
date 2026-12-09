@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="shellcheck tracked shell scripts (dotter templates are skipped: not valid shell until rendered)"
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+files=()
+while IFS= read -r -d '' f; do
+	if ! grep -q '{{' "$f"; then
+		files+=("$f")
+	fi
+done < <(git ls-files -z '*.sh' '*.bash')
+
+# SC1090/SC1091: dotfiles source dynamic paths on purpose
+shellcheck --shell=bash --severity=warning \
+	--exclude=SC1090,SC1091 "${files[@]}"
