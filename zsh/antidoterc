@@ -6,27 +6,36 @@ DISABLE_AUTO_TITLE=true
 
 ### ANTIDOTE ###
 
-[[ -e "${ZDOTDIR:-$HOME}/.antidote" ]] || git clone https://github.com/mattmc3/antidote.git "${ZDOTDIR:-$HOME}/.antidote"
-source "$HOME/.antidote/antidote.zsh"
-source <(antidote init)
+# Plugin bundles are listed in ~/.zsh/bundles.d/*.txt (antidote bundle syntax; one file per package, loaded in file name
+# order). They are compiled once into a static file, so normal startups don't even load antidote. The static file is
+# rebuilt automatically when a bundle list is added, removed or changed.
+() {
+	local cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/antidote"
+	local static="$cache_dir/plugins.zsh"
+	local -a lists=("$HOME"/.zsh/bundles.d/*.txt(N))
 
-antidote bundle getantidote/use-omz
+	local stale=false
+	if [[ ! -s $static || ! -f $static.list || "$(<$static.list)" != "${(j:\n:)lists}" ]]; then
+		stale=true
+	else
+		local list
+		for list in $lists; do
+			if [[ $list -nt $static ]]; then
+				stale=true
+				break
+			fi
+		done
+	fi
 
-for file in "$HOME"/.zsh/plugins.d/*.zsh(N); do source "$file"; done
+	if $stale; then
+		[[ -e "$HOME/.antidote" ]] || git clone https://github.com/mattmc3/antidote.git "$HOME/.antidote"
+		source "$HOME/.antidote/antidote.zsh"
+		mkdir -p "$cache_dir"
+		antidote bundle < <(cat $lists) >| "$static"
+		print -r -- "${(j:\n:)lists}" >| "$static.list"
+	fi
 
-antidote bundle "$HOME/.zsh/plugins/reboot-notifier"
-
-antidote bundle <<EOBUNDLES
-ohmyzsh/ohmyzsh path:lib
-ohmyzsh/ohmyzsh path:plugins/git
-ohmyzsh/ohmyzsh path:plugins/history
-ohmyzsh/ohmyzsh path:plugins/sudo
-
-# must be loaded before syntax highlighting
-zsh-users/zsh-autosuggestions
-zsh-users/zsh-syntax-highlighting
-# must be loaded after syntax highlighting
-zsh-users/zsh-history-substring-search
-EOBUNDLES
+	source "$static"
+}
 
 # vim: ft=zsh

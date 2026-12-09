@@ -153,6 +153,7 @@ depends = ["updater"]
 
 [zsh.files]
 "zsh/antidoterc" = "~/.zsh/antidoterc"
+"zsh/bundles.d" = "~/.zsh/bundles.d"
 "zsh/plugins" = "~/.zsh/plugins"
 #"zsh/themes" = "~/.zsh/themes"
 "zsh/update.zsh" = "~/.config/update.d/60-zsh.zsh"
@@ -275,7 +276,7 @@ btop = "~/.config/bpytop"
 "direnv/config.toml" = "~/.config/direnv/config.toml"
 "direnv/init.bash" = { target = "~/.config/bash/rc.d/50-direnv.sh", type = "symbolic", if = "dotter.packages.bash" }
 "direnv/init.fish" = { target = "~/.config/fish/conf.d/direnv.fish", type = "symbolic", if = "dotter.packages.fish" }
-"direnv/plugin.zsh" = { target = "~/.zsh/plugins.d/direnv.zsh", type = "symbolic", if = "dotter.packages.zsh" }
+"direnv/bundle.txt" = { target = "~/.zsh/bundles.d/50-direnv.txt", type = "symbolic", if = "dotter.packages.zsh" }
 
 # }}}
 # dolpinsay {{{
@@ -542,7 +543,8 @@ depends = ["updater", "ytdl"]
 [zoxide.files]
 "zoxide/init.bash" = { target = "~/.config/bash/rc.d/90-zoxide.sh", type = "template", if = "dotter.packages.bash" }
 "zoxide/init.fish" = { target = "~/.config/fish/conf.d/90-zoxide.fish", type = "template", if = "dotter.packages.fish" }
-"zoxide/plugin.zsh" = { target = "~/.zsh/plugins.d/zoxide.zsh", type = "template", if = "dotter.packages.zsh" }
+"zoxide/bundle.txt" = { target = "~/.zsh/bundles.d/50-zoxide.txt", type = "symbolic", if = "dotter.packages.zsh" }
+"zoxide/env.zsh" = { target = "~/.zsh/env.d/50-zoxide.zsh", type = "template", if = "dotter.packages.zsh" }
 
 [zoxide.variables]
 zoxide_command = "z"

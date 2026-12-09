@@ -1,0 +1,2 @@
+$HOME/.zsh/plugins/composer
+$HOME/.zsh/plugins/sf
