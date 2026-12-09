@@ -28,6 +28,16 @@ vim .dotter/secrets.toml
 dotter
 ```
 
+## Tips
+
+- `dotter deploy --dry-run -v` shows what would change (and diffs) without touching anything.
+- `dotter watch` redeploys on every change in the repo; handy while editing templates.
+- `dotter -p <<<'variables.ghostty_font_size = 16'` overrides variables for a single run.
+- `.dotter/pre_deploy.sh` warns about enabled packages whose program is missing from `PATH`; extend its list when adding packages.
+- With this dotter version (0.13.5) a table-form target (`{ target = ..., if = ... }`) must set `type` to `symbolic` or
+  `template`; only plain-string targets get automatic template detection (any file containing `{{`). Escape literal
+  braces in such files as `\{{`.
+
 ## Notes for future testing
 
 - dotter 0.13.5 does not actually fall back to `.dotter/<hostname>.toml` when `local.toml` is missing: it logs
@@ -35,3 +45,6 @@ dotter
   Hence the `local.toml` symlink. Retest on newer dotter versions; if it works, drop the symlink.
 - Untested alternative: a tiny untracked `local.toml` containing only `includes = [".dotter/hosts/<name>.toml"]`.
   Need to confirm that packages and variables defined in an included file are honored.
+- `default_target_type` (a local-config `[settings]` option) cannot make symlinks the default here: directories that
+  contain a template rely on the `automatic` default, and table-form targets reject `type = "automatic"`. Retest on newer
+  dotter versions.
