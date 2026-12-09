@@ -12,11 +12,26 @@ git clone https://github.com/komputerwiz/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 
 # 2. configure your setup
-cp .dotter/local-example.toml .dotter/local.toml
-vim .dotter/local.toml
+#    Each host has a committed config in .dotter/hosts/<name>.toml; dotter reads it via a
+#    gitignored .dotter/local.toml symlink. Use an existing one or copy the example:
+cp .dotter/hosts/example.toml .dotter/hosts/$(hostname -s).toml
+vim .dotter/hosts/$(hostname -s).toml
 # uncomment the things that you want or that apply to your system
 # check for a README in the relevant folders for additional setup instructions
+ln -s hosts/$(hostname -s).toml .dotter/local.toml
+
+# 2b. secrets (API keys, etc.) live in a gitignored file that host configs `include`
+cp .dotter/secrets-example.toml .dotter/secrets.toml
+vim .dotter/secrets.toml
 
 # 3. put the files where they belong
 dotter
 ```
+
+## Notes for future testing
+
+- dotter 0.13.5 does not actually fall back to `.dotter/<hostname>.toml` when `local.toml` is missing: it logs
+  "using <fqdn>.toml instead" and then fails with "load local config .dotter/local.toml: file not found".
+  Hence the `local.toml` symlink. Retest on newer dotter versions; if it works, drop the symlink.
+- Untested alternative: a tiny untracked `local.toml` containing only `includes = [".dotter/hosts/<name>.toml"]`.
+  Need to confirm that packages and variables defined in an included file are honored.

@@ -1,7 +1,9 @@
 # set OS-specific paths and variables
 includes = [
+	# secrets and other values that must not be committed (gitignored)
+	".dotter/secrets.toml",
 	# ".dotter/linux.toml",
-	# ".dotter/macos.toml",
+	".dotter/macos.toml"
 	# ".dotter/windows.toml",
 ]
 
@@ -13,17 +15,17 @@ packages = [
 
 	# "archlinux",
 	# "debian",
-	# "macos",
+	"macos",
 	# "ubuntu",
 
 
 	## Shells
 
 	# "bash",
-	# "fish",
+	"fish",
 	# "fish-prompt",
-	# "nushell",
-	# "zsh",
+	"nushell",
+	"zsh",
 
 
 	## Package Managers
@@ -38,68 +40,65 @@ packages = [
 
 	## Other Packages
 
-	# "aliases",
-	# "atuin",
-	# "btop",
+	"aliases",
+	"atuin",
+	"btop",
 	# "bpytop",
-	# "claude",
+	"claude",
 	# "direnv",
-	# "dolphinsay",             # wrapper script for cowsay
-	# "dolphinsay-greet",       # show a random dolphin thought on interactive shell
-	# "dolphinsay-greet-nsfw",  # dolphins know no boundaries!
+	"dolphinsay",             # wrapper script for cowsay
+	"dolphinsay-greet",       # show a random dolphin thought on interactive shell
+	"dolphinsay-greet-nsfw",  # dolphins know no boundaries!
 	# "duplicity",
-	# "fzf",
+	"fzf",
 	# "gem",
-	# "ghostty",
-	# "git",
-	# "helix",
+	"ghostty",
+	"git",
+	"helix",
 	# "hyprland",
 	# "kde-plasma",
 	# "latex",
-	# "mise",
+	"mise",
 	# "mpv",
 	# "n",
-	# "neovide",
-	# "npm",
-	# "nvim",
+	"neovide",
+	"npm",
+	"nvim",
 	# "php-dev",
-	# "pyv",
+	"pyv",
 	# "rbenv",
-	# "rustup",
-	# "ssh",
-	# "starship",
+	"rustup",
+	"ssh",
+	"starship",
 	# "starship-updater",
-	# "tailscale",
+	"tailscale",
 	# "tmux",
 	# "trash-macos",
-	# "tt",
+	"tt",
 	# "vim",
-	# "vscode",
+	"vscode",
 	# "watson",
-	# "ytdl",
+	"ytdl",
 	# "ytdl-updater",
-	# "zoxide",
+	"zoxide",
 ]
 
 [files]
 # "_host/foobar/bin" = "~/.local/bin"
 
 [variables]
-# editor = "vim"
+editor = "nvim"
 # email = "komputerwiz.matt@gmail.com"
 
 # cargo_home = "$HOME/.local/opt/cargo"
 # duplicity_gpg_passphrase = "..."
 # duplicity_target_url = "..."
-# ghostty_command = "/usr/bin/fish"
+ghostty_command = "/opt/homebrew/bin/fish"
 # ghostty_font_size = 12
-# grammarly_client_id = "..."
-# homebrew_greedy_updates = false
-# intelephense_license_key = "..."
 # n_prefix = "$HOME/.local/opt/n"
-# nvim_python3 = "/usr/bin/python3"
+nvim_python3 = "~/.local/share/pyv/nvim3/bin/python"
 # nvim_ruby = "/usr/bin/neovim-ruby-host"
-# nvim_shell = "/bin/bash"
+nvim_shell = "/opt/homebrew/bin/fish"
 # rbenv_root = "$HOME/.local/opt/rbenv"
 # rustup_home = "$HOME/.local/opt/rustup"
-# zoxide_command = "z"
+zoxide_command = "cd"
