@@ -347,7 +347,7 @@ email = "komputerwiz.matt@gmail.com"
 # helix {{{
 
 [helix.files]
-"helix" = { target = "~/.config/helix", type = "symbolic" }
+"helix" = "~/.config/helix"
 
 # }}}
 # hyprland {{{
@@ -365,7 +365,8 @@ email = "komputerwiz.matt@gmail.com"
 [kde-plasma.files]
 "kde-plasma/wallpapers" = { target = "~/.local/share/wallpapers", type = "symbolic" }
 "kde-plasma/colors" = "~/.local/share/color-schemes"
-"kde-plasma/themes" = "~/.local/share/plasma/look-and-feel/"
+# preview images contain "{{" bytes: never treat as templates
+"kde-plasma/themes" = { target = "~/.local/share/plasma/look-and-feel/", type = "symbolic" }
 
 # }}}
 # latex {{{
