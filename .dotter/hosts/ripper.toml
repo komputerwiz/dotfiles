@@ -1,0 +1,103 @@
+# set OS-specific paths and variables
+includes = [
+	# secrets and other values that must not be committed (copy ../secrets-example.toml)
+	".dotter/secrets.toml",
+	".dotter/linux.toml",
+	# ".dotter/macos.toml",
+	# ".dotter/windows.toml",
+]
+
+# See definitions in `global.toml` for details
+packages = [
+	"default",
+
+	## Base OS
+
+	"archlinux",
+	# "debian",
+	# "macos",
+	# "ubuntu",
+
+
+	## Shells
+
+	"bash",
+	"fish",
+	# "fish-prompt",
+	"nushell",
+	# "zsh",
+
+
+	## Package Managers
+
+	# "apt",
+	"flatpak",
+	# "homebrew",
+	# "nix",
+	# "pacman",
+	# "snap",
+
+
+	## Other Packages
+
+	"aliases",
+	"atuin",
+	"btop",
+	# "bpytop",
+	"claude",
+	# "direnv",
+	"dolphinsay",             # wrapper script for cowsay
+	"dolphinsay-greet",       # show a random dolphin thought on interactive shell
+	"dolphinsay-greet-nsfw",  # dolphins know no boundaries!
+	# "duplicity",
+	"fzf",
+	# "gem",
+	"ghostty",
+	"git",
+	"helix",
+	# "hyprland",
+	"kde-plasma",
+	"latex",
+	"mise",
+	"mpv",
+	"neovide",
+	# "npm",
+	"nvim",
+	# "php-dev",
+	# "pyv",
+	"rustup",
+	"ssh",
+	"starship",
+	# "starship-updater",
+	"tailscale",
+	"tmux",
+	# "trash-macos",
+	"tt",
+	# "vim",
+	"vscode",
+	# "watson",
+	"ytdl",
+	# "ytdl-updater",
+	"zoxide",
+]
+
+[files]
+"_host/ripper/bin" = "~/.local/bin"
+"_host/ripper/config.fish" = "~/.config/fish/conf.d/99-ripper.fish"
+"_host/ripper/env.bash" = "~/.config/bash/env.d/00-ripper.sh"
+
+[variables]
+editor = "nvim"
+# email = "komputerwiz.matt@gmail.com"
+
+# cargo_home = "$HOME/.local/opt/cargo"
+# duplicity_target_url = "sftp://matthew@nymbus.home.komputerwiz.net//mnt/zfs/orca/files/backup/%H/linux/duplicity/%i"
+# greeting_lolcat = true  # rainbow greeting via lolcat instead of one random terminal palette color
+ghostty_command = "/bin/fish"
+ghostty_font_size = 11
+# homebrew_greedy_updates = false
+# nvim_python3 = "/usr/bin/python3"
+# nvim_ruby = "/usr/bin/neovim-ruby-host"
+nvim_shell = "/bin/fish"
+# rustup_home = "$HOME/.local/opt/rustup"
+zoxide_command = "cd"
