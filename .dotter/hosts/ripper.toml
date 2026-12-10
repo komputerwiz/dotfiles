@@ -42,6 +42,7 @@ packages = [
 
 	"aliases",
 	"atuin",
+	"borg",
 	"btop",
 	# "bpytop",
 	"claude",
@@ -84,6 +85,7 @@ packages = [
 
 [files]
 "_host/ripper/bin" = "~/.local/bin"
+"_host/ripper/borg" = "~/.config/borg/patterns"
 "_host/ripper/config.fish" = "~/.config/fish/conf.d/99-ripper.fish"
 "_host/ripper/env.bash" = "~/.config/bash/env.d/00-ripper.sh"
 
@@ -92,6 +94,8 @@ editor = "nvim"
 # email = "komputerwiz.matt@gmail.com"
 
 aur_home = "$HOME/ws/aur"
+borg_archives = ["home", "vault"]
+borg_repo = "ssh://matthew@nymbus.home.komputerwiz.net/mnt/zfs/orca/files/backup/ripper/linux/borg"
 # cargo_home = "$HOME/.local/opt/cargo"
 # duplicity_target_url = "sftp://matthew@nymbus.home.komputerwiz.net//mnt/zfs/orca/files/backup/%H/linux/duplicity/%i"
 # greeting_lolcat = true  # rainbow greeting via lolcat instead of one random terminal palette color

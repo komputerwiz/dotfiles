@@ -6,6 +6,11 @@
 {{#if dotter.packages.atuin}}{{#unless (is_executable "atuin")}}
 echo "warning: package 'atuin' is enabled but 'atuin' was not found in PATH" >&2
 {{/unless}}{{/if}}
+{{#if dotter.packages.borg}}{{#unless (is_executable "borg")}}
+echo "warning: package 'borg' is enabled but 'borg' was not found in PATH" >&2
+{{/unless}}{{#unless borg_repo}}
+echo "warning: package 'borg' is enabled but 'borg_repo' is empty" >&2
+{{/unless}}{{/if}}
 {{#if dotter.packages.btop}}{{#unless (is_executable "btop")}}
 echo "warning: package 'btop' is enabled but 'btop' was not found in PATH" >&2
 {{/unless}}{{/if}}

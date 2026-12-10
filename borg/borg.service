@@ -1,0 +1,22 @@
+[Unit]
+Description=Periodic borg backup
+
+[Service]
+Type=oneshot
+Environment=BORG_REPO={{borg_repo}}
+Environment="BORG_PASSCOMMAND=cat %h/.config/borg/passphrase"
+{{#each borg_archives}}
+ExecStart=/usr/bin/borg create --stats \
+ --patterns-from %h/.config/borg/patterns/{{this}}.txt \
+ ::{user}-{{this}}-{now}
+{{/each}}
+{{#each borg_archives}}
+ExecStart=/usr/bin/borg prune --stats \
+ --glob-archives "{user}-{{this}}-*" \
+ --keep-hourly 24 \
+ --keep-daily 14 \
+ --keep-weekly 4 \
+ --keep-monthly 6 \
+ --keep-yearly 3
+{{/each}}
+ExecStart=/usr/bin/borg compact

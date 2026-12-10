@@ -23,3 +23,9 @@ chmod 600 \
 	"$HOME/.local/share/nushell/vendor/autoload/70-claude.nu" \
 	"$HOME/.zsh/env.d/70-claude.zsh" 2>/dev/null || true
 {{/if}}
+
+{{#if dotter.packages.borg}}
+# the passphrase file must be private to the user
+chmod 600 "$HOME/.config/borg/passphrase" 2>/dev/null || true
+systemctl --user daemon-reload 2>/dev/null || true
+{{/if}}

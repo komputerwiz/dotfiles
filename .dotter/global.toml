@@ -267,6 +267,26 @@ depends = ["updater"]
 "atuin/init.zsh" = { target = "~/.zsh/rc.d/90-atuin.zsh", type = "template", if = "dotter.packages.zsh" }
 
 # }}}
+# borg {{{
+
+[borg.files]
+"borg/borg.service" = { target = "~/.config/systemd/user/borg.service", type = "template" }
+"borg/borg.timer" = { target = "~/.config/systemd/user/borg.timer", type = "symbolic" }
+"borg/passphrase" = { target = "~/.config/borg/passphrase", type = "template" }
+"borg/env.bash" = { target = "~/.config/bash/env.d/70-borg.sh", type = "template", if = "dotter.packages.bash" }
+"borg/env.fish" = { target = "~/.config/fish/conf.d/70-borg.fish", type = "template", if = "dotter.packages.fish" }
+"borg/env.nu" = { target = "~/.local/share/nushell/vendor/autoload/70-borg.nu", type = "template", if = "dotter.packages.nushell" }
+"borg/env.zsh" = { target = "~/.zsh/env.d/70-borg.zsh", type = "template", if = "dotter.packages.zsh" }
+
+[borg.variables]
+# backup sets: each needs a pattern file named `<set>.txt` in `~/.config/borg/patterns` (see `_host/<host>/borg`)
+borg_archives = ["home"]
+# repository URL for this host; set per host (leave empty to render nothing into shell env files)
+borg_repo = ""
+# repository passphrase; set the real value in `secrets.toml`
+borg_passphrase = ""
+
+# }}}
 # btop / bpytop {{{
 
 [btop.files]

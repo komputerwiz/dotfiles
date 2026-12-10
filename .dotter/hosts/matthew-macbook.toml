@@ -42,6 +42,7 @@ packages = [
 
 	"aliases",
 	"atuin",
+	# "borg",
 	"btop",
 	# "bpytop",
 	"claude",

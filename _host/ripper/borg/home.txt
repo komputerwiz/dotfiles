@@ -1,0 +1,76 @@
+# patterns are evaluated in the specified order:
+# the first matching pattern will determine whether a file is included or excluded
+#
+# prefixes:
+#   R   specify backup roots
+#   P   pattern style (fm, pf, pp, re, sh)
+#   +   include this pattern
+#   -   exclude this pattern
+#   !   exclude this pattern and all subdirectories (faster, but doesn't allow overriding by '+' patterns for files and subdirectories)
+
+# root path(s) to back up
+R /home/matthew/
+
+# general exclude patterns
+! **/*.nobak
+! **/node_modules
+! **/target
+! **/vendor
+
+# specific excludes
+! /home/matthew/.aspnet
+! /home/matthew/.cache
+! /home/matthew/.conan/data
+! /home/matthew/.config/BraveSoftware
+! /home/matthew/.config/chromium
+! /home/matthew/.config/coc
++ /home/matthew/.config/Code/User/snippets
++ /home/matthew/.config/Code/User/keybindings.json
++ /home/matthew/.config/Code/User/settings.json
+- /home/matthew/.config/Code
+! /home/matthew/.config/direnv/allow
+! /home/matthew/.dotnet
+! /home/matthew/.expo
+! /home/matthew/.firejail
+! /home/matthew/.fzf
+! /home/matthew/.ghidra/*/osgi
+! /home/matthew/.ghidra/*/dev
++ /home/matthew/.gradle/gradle.properties
+- /home/matthew/.gradle
++ /home/matthew/.local/opt/cargo/config.toml
+- /home/matthew/.local/opt
+! /home/matthew/.local/share/fish/generated_completions
+! /home/matthew/.local/share/IsolatedStorage
+! /home/matthew/.local/share/NuGet
+- /home/matthew/.local/share/nvim
++ /home/matthew/.local/share/pyv/README.md
+- /home/matthew/.local/share/pyv
+- /home/matthew/.local/share/Trash
+! /home/matthew/.local/share/virtualenv
+- /home/matthew/.local/share/xwin
+! /home/matthew/.local/state
+! /home/matthew/.m2/repository
+! /home/matthew/.m2/.lemminx-maven
+! /home/matthew/.mono
+! /home/matthew/.mozilla/firefox
+! /home/matthew/.node-gyp
+! /home/matthew/.npm
+! /home/matthew/.nuget
+! /home/matthew/.nv
+! /home/matthew/.omnisharp
+! /home/matthew/.react-native-cli
+! /home/matthew/.rustup/toolchains
+! /home/matthew/.symfony*
+! /home/matthew/.templateengine
+! /home/matthew/.thumbnails
+! /home/matthew/.turtle
+! /home/matthew/.var/app
+! /home/matthew/.virtualenvs
+! /home/matthew/.vscode
+! /home/matthew/.yarn
+! /home/matthew/.zoom
+! /home/matthew/.zsh/antigen
+- /home/matthew/Applications/*.zs-old
+! /home/matthew/Documents/work/tcat/sync
+! /home/matthew/Sync
+! /home/matthew/ws/aur
