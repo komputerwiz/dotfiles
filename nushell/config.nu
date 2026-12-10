@@ -194,8 +194,6 @@ $env.config.cursor_shape.vi_normal = 'block'
 
 $env.config.show_banner = false
 
-$env.LS_COLORS = (vivid generate solarized-dark | str trim)
-
 # Aliases
 
 # NOTE: aliases handled by aliases module

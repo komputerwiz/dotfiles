@@ -45,6 +45,9 @@ echo "warning: package 'tailscale' is enabled but 'tailscale' was not found in P
 {{#if dotter.packages.vim}}{{#unless (is_executable "vim")}}
 echo "warning: package 'vim' is enabled but 'vim' was not found in PATH" >&2
 {{/unless}}{{/if}}
+{{#if dotter.packages.vivid}}{{#unless (is_executable "vivid")}}
+echo "warning: package 'vivid' is enabled but 'vivid' was not found in PATH" >&2
+{{/unless}}{{/if}}
 {{#if dotter.packages.zoxide}}{{#unless (is_executable "zoxide")}}
 echo "warning: package 'zoxide' is enabled but 'zoxide' was not found in PATH" >&2
 {{/unless}}{{/if}}

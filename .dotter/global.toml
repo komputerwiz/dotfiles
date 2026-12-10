@@ -545,6 +545,15 @@ depends = ["updater"]
 "vim/vimrc" = { target = "~/.vimrc", type = "symbolic" }
 
 # }}}
+# vivid {{{
+
+[vivid.files]
+"vivid/env.bash" = { target = "~/.config/bash/env.d/20-vivid.sh", type = "template", if = "dotter.packages.bash" }
+"vivid/env.fish" = { target = "~/.config/fish/conf.d/20-vivid.fish", type = "template", if = "dotter.packages.fish" }
+"vivid/env.nu" = { target = "~/.local/share/nushell/vendor/autoload/20-vivid.nu", type = "template", if = "dotter.packages.nushell" }
+"vivid/env.zsh" = { target = "~/.zsh/env.d/20-vivid.zsh", type = "template", if = "dotter.packages.zsh" }
+
+# }}}
 # vscode {{{
 
 [vscode.files]
