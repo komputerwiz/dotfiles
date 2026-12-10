@@ -107,6 +107,7 @@ depends = ["debian"]
 depends = ["homebrew"]
 
 [macos.files]
+"macos/env.fish" = { target = "~/.config/fish/conf.d/20-macos.fish", type = "symbolic", if = "dotter.packages.fish" }
 "macos/env.zsh" = { target = "~/.zsh/env.d/macos.zsh", type = "symbolic", if = "dotter.packages.zsh" }
 
 # }}}
@@ -333,6 +334,7 @@ duplicity_target_url = "sftp://matthew@nymbus.home.komputerwiz.net//mnt/zfs/orca
 
 [gem.files]
 "gem/gemrc" = "~/.gemrc"
+"gem/init.fish" = { target = "~/.config/fish/conf.d/20-gem.fish", type = "template", if = "dotter.packages.fish" }
 "gem/init.zsh" = { target = "~/.zsh/env.d/gem.zsh", type = "symbolic", if = "dotter.packages.zsh" }
 
 # }}}
