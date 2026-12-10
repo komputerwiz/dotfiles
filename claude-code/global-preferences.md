@@ -7,15 +7,20 @@
 
 # Workstation environment
 
-This is a macOS workstation on Apple Silicon (ARM64/AArch64 CPU architecture). The userland is BSD, not GNU:
+- Verify the current system environment prior to executing shell commands; it will most likely be one of the following:
+	- macOS
+	- Arch Linux
+	- Ubuntu Linux
+- Modern, improved variants of the following common tools are most likely available regardless of the operating system:
+	- `grep`: `rg` (ripgrep) - faster, Rust regex engine, omits hidden/ignored files unless specified
+	- `find`: `fd` - faster, Rust regex engine, omits hidden/ignored files unless specified
+
+## macOS-specific notes
+
+macOS workstations use Apple Silicon (ARM64/AArch64 CPU architecture). The userland is BSD, not GNU:
 
 - **`sed` is BSD sed**, not GNU sed. `sed -i` requires a backup-suffix argument (`sed -i '' ...`), `\n`/`\t` in replacements and `\+`/`\?`/`\|` in patterns aren't portable, and `-E` is the extended-regex flag. Don't write GNU-style `sed` invocations; for anything non-trivial (multi-line, in-place edits), prefer the Edit tool or a small `python3` script instead.
 - The same caveat applies to other BSD/GNU differences (`grep -P` is unavailable, `date -d`, `readlink -f`, `xargs -r`, `stat -c`). Use portable forms or check first.
-
-Modern, improved variants of the following common tools are available (installed via Homebrew):
-
-- `grep`: `rg` (ripgrep) - faster, Rust regex engine, omits hidden/ignored files unless specified
-- `find`: `fd` - faster, Rust regex engine, omits hidden/ignored files unless specified
 
 Docker is available through `colima`
 
@@ -59,7 +64,7 @@ indent_size = 2
 
 ## Rust
 
-- **Cargo registry** is at `~/.local/opt/cargo/registry` (non-standard location). When searching for third-party crate source files or checking crate usage, look here instead of `~/.cargo/registry`.
+- **Non-standard Cargo location**: check `CARGO_HOME` (typically set to `~/.local/opt/cargo/`) when searching for third-party crate source files or checking crate usage. Don't blindly look in `~/.cargo/registry` since it might not exist.
 
 ## C++
 
