@@ -1,4 +1,4 @@
-vim.opt_local.colorcolumn = {72, 79, 100}
+vim.opt_local.colorcolumn = '72,79,100'
 vim.opt_local.textwidth = 72
 
 -- don't wrap code automatically
