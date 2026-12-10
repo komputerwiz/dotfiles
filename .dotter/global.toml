@@ -508,6 +508,10 @@ depends = ["starship", "updater"]
 [tailscale.files]
 "tailscale/ts" = "~/.local/bin/ts"
 
+[tailscale.variables]
+# command prefix (e.g., "sudo") for hosts where `tailscale` requires elevated privileges; empty runs it directly
+tailscale_sudo = ""
+
 # }}}
 # tmux {{{
 

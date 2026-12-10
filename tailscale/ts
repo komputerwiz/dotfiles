@@ -18,11 +18,11 @@ fi
 
 tailscale_cmd() {
 	CMD="${TS_TAILSCALE_CMD:-tailscale}"
-	if [[ -n "${TS_USE_SUDO}" ]]; then
-		"$TS_USE_SUDO" "$CMD" "$@"
-	else
-		"$CMD" "$@"
-	fi
+	{{#if tailscale_sudo}}
+	{{tailscale_sudo}} "$CMD" "$@"
+	{{else}}
+	"$CMD" "$@"
+	{{/if}}
 }
 
 get_available_tailnets() {
