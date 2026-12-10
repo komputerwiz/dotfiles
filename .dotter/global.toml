@@ -337,6 +337,9 @@ duplicity_target_url = "sftp://matthew@nymbus.home.komputerwiz.net//mnt/zfs/orca
 # fzf {{{
 
 [fzf.files]
+"fzf/env.bash" = { target = "~/.config/bash/env.d/20-fzf.sh", type = "template", if = "dotter.packages.bash" }
+"fzf/env.fish" = { target = "~/.config/fish/conf.d/20-fzf.fish", type = "template", if = "dotter.packages.fish" }
+"fzf/env.zsh" = { target = "~/.zsh/env.d/20-fzf.zsh", type = "template", if = "dotter.packages.zsh" }
 "fzf/init.bash" = { target = "~/.config/bash/rc.d/90-fzf.sh", type = "symbolic", if = "dotter.packages.bash" }
 "fzf/init.fish" = { target = "~/.config/fish/conf.d/90-fzf.fish", type = "symbolic", if = "dotter.packages.fish" }
 "fzf/init.zsh" = { target = "~/.zsh/rc.d/90-fzf.zsh", type = "symbolic", if = "dotter.packages.zsh" }
