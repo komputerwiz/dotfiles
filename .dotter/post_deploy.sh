@@ -14,3 +14,12 @@ if command -v strfile >/dev/null 2>&1; then
 	fi
 fi
 {{/if}}
+
+{{#if dotter.packages.claude}}
+# rendered env files contain the OAuth token: keep them private to the user
+chmod 600 \
+	"$HOME/.config/bash/env.d/70-claude.sh" \
+	"$HOME/.config/fish/conf.d/70-claude.fish" \
+	"$HOME/.local/share/nushell/vendor/autoload/70-claude.nu" \
+	"$HOME/.zsh/env.d/70-claude.zsh" 2>/dev/null || true
+{{/if}}

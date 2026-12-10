@@ -277,6 +277,14 @@ btop = "~/.config/bpytop"
 [claude.files]
 "claude-code/global-preferences.md" = "~/.claude/CLAUDE.md"
 "claude-code/update.sh" = "~/.config/update.d/80-claude.sh"
+"claude-code/env.bash" = { target = "~/.config/bash/env.d/70-claude.sh", type = "template", if = "dotter.packages.bash" }
+"claude-code/env.fish" = { target = "~/.config/fish/conf.d/70-claude.fish", type = "template", if = "dotter.packages.fish" }
+"claude-code/env.nu" = { target = "~/.local/share/nushell/vendor/autoload/70-claude.nu", type = "template", if = "dotter.packages.nushell" }
+"claude-code/env.zsh" = { target = "~/.zsh/env.d/70-claude.zsh", type = "template", if = "dotter.packages.zsh" }
+
+[claude.variables]
+# long-lived OAuth token for headless/non-interactive auth; set the real value in `secrets.toml`
+claude_code_oauth_token = ""
 
 # }}}
 # direnv {{{

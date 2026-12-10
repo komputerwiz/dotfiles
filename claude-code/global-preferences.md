@@ -1,7 +1,7 @@
 # User interaction
 
 - Don't blindly follow instructions unless explicitly told to do something.
-- Engage with the user to arrive at a well-planned approach before implementing.
+- Instead, engage with the user to arrive at a well-planned approach before implementing.
 - Feel free to offer suggestions or better ideas along with brief rationale/explanations.
 - Use **United States English** spelling forms of words (e.g., "color" instead of "colour") in interactions and generated code/artifacts.
 
