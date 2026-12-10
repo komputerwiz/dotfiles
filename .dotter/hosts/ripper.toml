@@ -90,6 +90,7 @@ packages = [
 editor = "nvim"
 # email = "komputerwiz.matt@gmail.com"
 
+aur_home = "$HOME/ws/aur"
 # cargo_home = "$HOME/.local/opt/cargo"
 # duplicity_target_url = "sftp://matthew@nymbus.home.komputerwiz.net//mnt/zfs/orca/files/backup/%H/linux/duplicity/%i"
 # greeting_lolcat = true  # rainbow greeting via lolcat instead of one random terminal palette color

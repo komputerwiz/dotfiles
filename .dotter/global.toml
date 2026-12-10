@@ -231,6 +231,10 @@ depends = ["updater"]
 "pacman/update.sh" = "~/.config/update.d/10-pacman.sh"
 "pacman/update-aur.sh" = "~/.config/update.d/15-aur.sh"
 
+[pacman.variables]
+# directory containing clones of the AUR package repositories to keep updated (expanded by bash at run time)
+aur_home = "$HOME/aur"
+
 # }}}
 # snap {{{
 

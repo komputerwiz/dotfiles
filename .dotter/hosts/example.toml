@@ -88,6 +88,7 @@ packages = [
 # editor = "vim"
 # email = "komputerwiz.matt@gmail.com"
 
+# aur_home = "$HOME/aur"
 # cargo_home = "$HOME/.local/opt/cargo"
 # duplicity_target_url = "..."
 # greeting_lolcat = true  # rainbow greeting via lolcat instead of one random terminal palette color

@@ -2,7 +2,7 @@
 set -e
 shopt -s extglob nullglob
 
-for REPO in "${AUR_HOME:-"$HOME/aur"}/"!(_archive)/; do
+for REPO in "{{aur_home}}/"!(_archive)/; do
   pushd "$REPO" > /dev/null
   echo -e "\e[33m>>> [AUR] $(basename "$REPO")\e[0m" >&2
   git fetch
