@@ -152,6 +152,15 @@ depends = ["fish"]
 "nushell" = "~/.config/nushell"
 
 # }}}
+# powershell {{{
+
+# PowerShell 7 (pwsh). This is the profile path on Linux/macOS; windows.toml points it at ~/Documents/PowerShell (and a
+# host config can override that again if Documents is redirected, e.g. to another drive).
+[powershell.files]
+"powershell/profile.ps1" = "~/.config/powershell/profile.ps1"
+"powershell/rc.d" = "~/.config/powershell/rc.d"
+
+# }}}
 # zsh {{{
 
 [zsh]
@@ -433,6 +442,7 @@ depends = ["updater"]
 "mise-en-place/update.sh" = "~/.config/update.d/40-mise.sh"
 "mise-en-place/init.bash" = { target = "~/.config/bash/rc.d/40-mise.sh", type = "symbolic", if = "dotter.packages.bash" }
 "mise-en-place/init.fish" = { target = "~/.config/fish/conf.d/40-mise.fish", type = "symbolic", if = "dotter.packages.fish" }
+"mise-en-place/init.ps1" = { target = "~/.config/powershell/rc.d/40-mise.ps1", type = "symbolic", if = "dotter.packages.powershell" }
 "mise-en-place/init.zsh" = { target = "~/.zsh/rc.d/40-mise.zsh", type = "symbolic", if = "dotter.packages.zsh" }
 
 # }}}
@@ -514,6 +524,7 @@ cargo_home = "$HOME/.local/opt/cargo"
 "starship/config.toml" = "~/.config/starship.toml"
 "starship/init.bash" = { target = "~/.config/bash/rc.d/90-starship.sh", type = "template", if = "dotter.packages.bash" }
 "starship/init.fish" = { target = "~/.config/fish/conf.d/90-starship.fish", type = "template", if = "dotter.packages.fish" }
+"starship/init.ps1" = { target = "~/.config/powershell/rc.d/90-starship.ps1", type = "template", if = "dotter.packages.powershell" }
 "starship/init.zsh" = { target = "~/.zsh/rc.d/90-starship.zsh", type = "template", if = "dotter.packages.zsh" }
 
 [starship-updater]

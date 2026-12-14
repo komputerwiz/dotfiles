@@ -1,0 +1,4 @@
+# Windows-only global settings; deployed to ~/.config/mise/conf.d/, which mise loads after config.toml.
+[settings]
+# run inline tasks (`run = "..."`) with PowerShell instead of cmd.exe
+windows_default_inline_shell_args = "pwsh.exe -Command"

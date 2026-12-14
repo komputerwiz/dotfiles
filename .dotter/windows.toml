@@ -1,2 +1,23 @@
+# Windows overrides. Included files may only contain package tables: an entry here replaces the one with the same
+# source (files) or name (variables) in global.toml.
+
+[default.variables]
+# dotter runs hooks through cmd.exe; the hooks re-exec themselves with this bash. Git for Windows' bin/bash.exe sets up
+# the MSYS environment (/usr/bin on PATH); a bare `bash` might instead resolve to WSL's C:\Windows\System32\bash.exe.
+windows_bash = 'C:\Program Files\Git\bin\bash.exe'
+
+[mise.files]
+"mise-en-place/config.windows.toml" = "~/.config/mise/conf.d/windows.toml"
+
 [nvim.files]
 "nvim/config" = { target = "~/AppData/Local/nvim", type = "symbolic" }
+"nvim/system.vim" = { target = "~/AppData/Local/nvim/plugin/system.vim", type = "template" }
+
+[nvim.variables]
+# empty: let nvim find python3 / neovim-ruby-host on PATH
+nvim_python3 = ""
+nvim_ruby = ""
+nvim_shell = "pwsh"
+
+[powershell.files]
+"powershell/profile.ps1" = "~/Documents/PowerShell/profile.ps1"

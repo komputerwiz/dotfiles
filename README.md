@@ -42,6 +42,21 @@ mise exec -- dotter deploy
   `template`; only plain-string targets get automatic template detection (any file containing `{{`). Escape literal
   braces in such files as `\{{`.
 
+## Windows
+
+- Include `.dotter/windows.toml` in the host config. It overrides targets (nvim lives in `~/AppData/Local/nvim`, the
+  PowerShell profile in `~/Documents/PowerShell`) and variables. If Documents is redirected (e.g. to `D:`), override
+  `"powershell/profile.ps1"` in the host config's `[files]`.
+- Symlinks need Developer Mode (Settings → System → For developers); create `.dotter/local.toml` with
+  `MSYS=winsymlinks:nativestrict ln -s hosts/<name>-windows.toml .dotter/local.toml` from Git Bash (the `-windows`
+  suffix keeps a dual-boot machine's Windows config apart from its Linux one, which shares the hostname).
+- dotter runs hooks with `cmd /C`; the hooks render a small batch preamble that re-runs them with Git for Windows' bash
+  (`windows_bash` in `windows.toml`), so Git for Windows must be installed.
+- The `powershell` package mirrors bash's `rc.d`: `profile.ps1` dot-sources `~/.config/powershell/rc.d/*.ps1`, and
+  other packages (mise, starship) drop their `NN-name.ps1` init there.
+- If a deploy fails with "Access is denied" on a template target, the file probably has the hidden attribute (dotter
+  can't overwrite hidden files): `attrib -h <file>` and deploy again.
+
 ## How zsh plugins and shell init are wired
 
 - Plugin bundle lists (antidote syntax) are dropped into `~/.zsh/bundles.d/*.txt`, one file per package, and loaded in

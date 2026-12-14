@@ -1,4 +1,14 @@
-#!/usr/bin/env bash
+{{#unless (eq dotter.os "windows")}}#!/usr/bin/env bash{{/unless}}
+{{#if (eq dotter.os "windows")}}
+:<<"::BATCH"
+@"{{windows_bash}}" "%~f0" %*
+@exit /b %errorlevel%
+::BATCH
+{{/if}}
+{{!--
+  dotter runs hooks with `cmd /C` on Windows, so there this renders a polyglot: cmd treats the `:<<` line as a label,
+  hands the whole file to bash and exits with its status; bash reads the batch lines as a heredoc fed to `:` (no-op).
+--}}
 
 {{#if dotter.packages.dolphinsay-greet}}
 echo "Running strfile for dolphinsay-greet package"

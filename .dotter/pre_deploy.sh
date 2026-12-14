@@ -1,4 +1,14 @@
-#!/usr/bin/env bash
+{{#unless (eq dotter.os "windows")}}#!/usr/bin/env bash{{/unless}}
+{{#if (eq dotter.os "windows")}}
+:<<"::BATCH"
+@"{{windows_bash}}" "%~f0" %*
+@exit /b %errorlevel%
+::BATCH
+{{/if}}
+{{!--
+  dotter runs hooks with `cmd /C` on Windows, so there this renders a polyglot: cmd treats the `:<<` line as a label,
+  hands the whole file to bash and exits with its status; bash reads the batch lines as a heredoc fed to `:` (no-op).
+--}}
 
 # Warn (never fail) when a package is enabled in this host config but its program is missing.
 # Package -> program pairs are listed here; add new ones as needed.
@@ -34,6 +44,9 @@ echo "warning: package 'mise' is enabled but 'mise' was not found in PATH" >&2
 {{/unless}}{{/if}}
 {{#if dotter.packages.nushell}}{{#unless (is_executable "nu")}}
 echo "warning: package 'nushell' is enabled but 'nu' was not found in PATH" >&2
+{{/unless}}{{/if}}
+{{#if dotter.packages.powershell}}{{#unless (is_executable "pwsh")}}
+echo "warning: package 'powershell' is enabled but 'pwsh' was not found in PATH" >&2
 {{/unless}}{{/if}}
 {{#if dotter.packages.nvim}}{{#unless (is_executable "nvim")}}
 echo "warning: package 'nvim' is enabled but 'nvim' was not found in PATH" >&2

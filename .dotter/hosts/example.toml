@@ -25,6 +25,7 @@ packages = [
 	# "fish",
 	# "fish-prompt",
 	# "nushell",
+	# "powershell",
 	# "zsh",
 
 
