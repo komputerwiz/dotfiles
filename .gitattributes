@@ -1,0 +1,2 @@
+# UNIX line endings everywhere, regardless of core.autocrlf (e.g. Git for Windows defaults)
+* text=auto eol=lf
