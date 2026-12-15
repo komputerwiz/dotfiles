@@ -85,6 +85,7 @@ packages = [
 
 [files]
 # "_host/foobar/bin" = "~/.local/bin"
+"_host/tcat-macbook/mise-en-place" = "~/.config/mise/conf.d"
 
 [variables]
 editor = "nvim"
