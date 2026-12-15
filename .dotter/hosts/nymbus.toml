@@ -85,6 +85,7 @@ packages = [
 
 [files]
 "_host/nymbus/update.d" = "~/.config/update.d"
+"_host/nymbus/mise-en-place" = "~/.config/mise/conf.d"
 
 [variables]
 editor = "vim"

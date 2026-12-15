@@ -1,0 +1,6 @@
+# The following tools are either not available in ubuntu's APT repository,
+# or the versions available in the APT repository are outdated.
+[tools]
+atuin = "latest"
+fish = "latest"
+neovim = "latest"
