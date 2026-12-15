@@ -22,7 +22,7 @@ packages = [
 	## Shells
 
 	"bash",
-	# "fish",
+	"fish",
 	# "fish-prompt",
 	# "nushell",
 	# "zsh",
@@ -63,7 +63,7 @@ packages = [
 	# "mpv",
 	# "neovide",
 	# "npm",
-	# "nvim",
+	"nvim",
 	# "php-dev",
 	# "pyv",
 	"rustup",
@@ -88,7 +88,7 @@ packages = [
 "_host/nymbus/mise-en-place" = "~/.config/mise/conf.d"
 
 [variables]
-editor = "vim"
+editor = "nvim"
 # email = "komputerwiz.matt@gmail.com"
 
 # aur_home = "$HOME/aur"
