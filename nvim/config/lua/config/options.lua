@@ -2,7 +2,10 @@ local g = vim.g
 local opt = vim.opt
 
 g.mapleader = '\\'
-g.maplocalleader = '_'
+g.maplocalleader = '|'
+
+-- detect ambiguous *.tex files as LaTeX rather than plain TeX (must be set before filetype detection)
+g.tex_flavor = 'latex'
 
 if g.neovide then
 	opt.guifont = 'Iosevka Nerd Font:h12'
@@ -22,8 +25,6 @@ opt.cursorline = true
 opt.expandtab = false
 opt.exrc = true
 opt.foldlevel = 99
-opt.hidden = true
-opt.joinspaces = false
 opt.list = true
 opt.listchars = {
 	tab = '» ',
@@ -48,12 +49,12 @@ opt.spelllang = 'en_us'
 opt.splitbelow = true
 opt.splitright = true
 opt.tabstop = 2
-opt.termguicolors = true
 opt.updatetime = 1000
 opt.wildmode = { 'longest:full', 'full' }
 opt.wrap = false
 
--- netrw config (vim's built-in file browser)
-vim.g.netrw_banner = 0
-vim.g.netrw_liststyle = 3
-vim.g.netrw_winsize = 25
+vim.diagnostic.config({
+	-- show messages inline only for the cursor line (appears after 'updatetime') to keep the buffer uncluttered
+	virtual_text = { current_line = true },
+	severity_sort = true,
+})

@@ -8,7 +8,7 @@ local function switch_to_extension(target_exts)
 	local base = bufname:gsub('%.[^.]+$', '')
 	for _, ext in ipairs(target_exts) do
 		local candidate = base .. ext
-		if vim.fs.exists(candidate) then
+		if vim.uv.fs_stat(candidate) then
 			vim.cmd.edit(candidate)
 			return
 		end

@@ -25,7 +25,7 @@ end
 -- recursive delimited expansion
 
 function M.rec_delim(jump_index, delim, placeholder)
-	function recurse()
+	local function recurse()
 		return sn(
 			nil,
 			c(1, {

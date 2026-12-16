@@ -1,7 +1,8 @@
 return {
 	{
 		'hrsh7th/nvim-cmp',
-		event = 'InsertEnter',
+		-- CmdlineEnter so that cmdline completion works before the first insert
+		event = { 'InsertEnter', 'CmdlineEnter' },
 		dependencies = {
 			'hrsh7th/cmp-buffer',
 			'hrsh7th/cmp-cmdline',
@@ -51,12 +52,11 @@ return {
 					}),
 
 					['<CR>'] = cmp.mapping(function(fallback)
-						if cmp.visible() and luasnip.locally_jumpable(1) then
-							if luasnip.expandable() then
-								luasnip.expand()
-							else
-								cmp.confirm({ select = true })
-							end
+						if cmp.visible() and cmp.get_selected_entry() then
+							-- confirm only an item that was explicitly selected (e.g. with <C-n>/<C-p>)
+							cmp.confirm({ select = false })
+						elseif cmp.visible() and luasnip.locally_jumpable(1) and luasnip.expandable() then
+							luasnip.expand()
 						else
 							fallback()
 						end
@@ -97,7 +97,6 @@ return {
 					{ name = 'path' },
 				}, {
 					{ name = 'buffer' },
-					{ name = 'dictionary', keyword_length = 2 },
 				}),
 			})
 
@@ -112,7 +111,6 @@ return {
 					{ name = 'path' },
 				}, {
 					{ name = 'buffer' },
-					{ name = 'dictionary', keyword_length = 2 },
 				})
 			})
 

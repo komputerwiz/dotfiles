@@ -8,8 +8,11 @@ return {
 			local types = require('luasnip.util.types')
 
 			ls.setup({
-				history = true,
-				updateevents = { 'TextChanged', 'TextChangedI' },
+				-- keep snippets around so they can be jumped back into
+				keep_roots = true,
+				link_roots = true,
+				exit_roots = false,
+				update_events = { 'TextChanged', 'TextChangedI' },
 				enable_autosnippets = true,
 				store_selection_keys = '<Tab>',
 				ext_opts = {

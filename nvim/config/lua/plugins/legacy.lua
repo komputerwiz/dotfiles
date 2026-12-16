@@ -1,15 +1,13 @@
 return {
-	{ 'duggiefresh/vim-easydir' },
+	{ 'duggiefresh/vim-easydir', event = 'VeryLazy' },
 	{
 		'junegunn/vim-easy-align',
 		keys = {
 			{ 'ga', '<Plug>(EasyAlign)', mode = { 'n', 'x' }, remap = true, desc = 'EasyAlign' },
 		},
 	},
-	{ 'nelstrom/vim-visual-star-search' },
-	{ 'ntpeters/vim-better-whitespace' },
-	{ 'tpope/vim-abolish' },
-	{ 'tpope/vim-commentary' },
+	{ 'ntpeters/vim-better-whitespace', event = { 'BufReadPost', 'BufNewFile' } },
+	{ 'tpope/vim-abolish', event = 'VeryLazy' },
 	{
 		'tpope/vim-fugitive',
 		cmd = {
@@ -26,13 +24,12 @@ return {
 			'GBrowse',
 		},
 		keys = {
-			{ '<Leader>gh', '<Cmd>0Gclog<CR>', mode = 'n', desc = 'Open git log in quickfix' },
+			{ '<Leader>gl', '<Cmd>0Gclog<CR>', mode = 'n', desc = 'Open git log in quickfix' },
 		},
 	},
-	{ 'tpope/vim-repeat' },
-	{ 'tpope/vim-unimpaired' },
+	{ 'tpope/vim-repeat', event = 'VeryLazy' },
+	{ 'tpope/vim-unimpaired', event = 'VeryLazy' },
 
-	{ 'dag/vim-fish' },
 	{ 'jparise/vim-graphql', ft = 'graphql' },
 	{ 'lumiliet/vim-twig', ft = 'twig' },
 	{
@@ -43,6 +40,5 @@ return {
 			vim.g.dokuwiki_fenced_languages = { 'bash=sh', 'javascript', 'php', 'ruby' }
 		end,
 	},
-	{ 'neoclide/jsonc.vim', ft = 'jsonc' },
 	{ 'vim-pandoc/vim-criticmarkup', ft = 'markdown' },
 }

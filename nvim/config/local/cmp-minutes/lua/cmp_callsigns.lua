@@ -4,7 +4,7 @@ source.new = function(opts)
 	return setmetatable({ opts = opts or {}, cache = {} }, { __index = source })
 end
 
--- Use opts.path if given, otherwise <hugo-root>/data/members.toml
+-- Use opts.path if given, otherwise <hugo-root>/data/contacts.toml
 local function db_path(self, bufnr)
 	if self.opts.path then return vim.fs.normalize(self.opts.path) end
 	local root = require('hugo_root').find(bufnr)

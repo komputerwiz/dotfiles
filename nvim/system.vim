@@ -1,4 +1,3 @@
-let g:grammarly_client_id = '{{grammarly_client_id}}'
 let g:intelephense_license_key = '{{intelephense_license_key}}'
 {{#if nvim_python3}}
 let g:python3_host_prog = '{{nvim_python3}}'

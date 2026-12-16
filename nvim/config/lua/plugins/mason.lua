@@ -21,7 +21,6 @@ return {
 			ensure_installed = {
 				'ansiblels',
 				'clangd',
-				-- codelldb?
 				'emmet_ls',
 				'intelephense',
 				'jdtls',
@@ -34,6 +33,19 @@ return {
 				'svelte',
 				'texlab',
 				'ts_ls',
+			},
+		},
+	},
+	{
+		-- installs non-LSP tools (mason-lspconfig above only handles language servers)
+		'WhoIsSethDaniel/mason-tool-installer.nvim',
+		dependencies = { 'mason-org/mason.nvim' },
+		opts = {
+			ensure_installed = {
+				-- debug adapters (see plugins/dap.lua; python uses debugpy via uv instead)
+				'codelldb',
+				'java-debug-adapter',
+				'js-debug-adapter',
 			},
 		},
 	},

@@ -8,7 +8,7 @@ map('n', '<Leader>v', '<Cmd>leftabove split ' .. vim.fn.stdpath('config') .. '<C
 
 map('', '<F2>', function() vim.opt.background = vim.o.background == 'dark' and 'light' or 'dark' end, { desc = 'Toggle dark mode' })
 
-map({'n', 'v'}, '<Space>', 'za', { desc = 'Expand fold'})
+map({ 'n', 'v' }, '<Space>', 'za', { desc = 'Expand fold'})
 
 -- use %% in command mode to insert the directory of the current buffer
 map('c', '%%', [[getcmdtype() == ':' ? expand('%:h').'/' : '%%']], { nowait = true, expr = true })
@@ -19,7 +19,7 @@ map('i', '<C-w>', '<C-g>u<C-w>')
 
 -- GUI keybindings
 if vim.g.neovide then
-	map({'n', 'v'}, '<C-+>', function () vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1 end, { desc = 'Increase font size' })
-	map({'n', 'v'}, '<C-_>', function () vim.g.neovide_scale_factor = vim.g.neovide_scale_factor - 0.1 end, { desc = 'Decrease font size' })
-	map({'n', 'v'}, '<C-)>', function () vim.g.neovide_scale_factor = 1 end, { desc = 'Reset font size' })
+	map({ 'n', 'v' }, '<C-+>', function () vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1 end, { desc = 'Increase font size' })
+	map({ 'n', 'v' }, '<C-_>', function () vim.g.neovide_scale_factor = vim.g.neovide_scale_factor - 0.1 end, { desc = 'Decrease font size' })
+	map({ 'n', 'v' }, '<C-)>', function () vim.g.neovide_scale_factor = 1 end, { desc = 'Reset font size' })
 end

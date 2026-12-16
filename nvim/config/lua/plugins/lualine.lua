@@ -3,7 +3,7 @@ return {
 		'nvim-lualine/lualine.nvim',
 		lazy = false,
 		dependencies = {
-			'catppuccin/nvim',
+			'catppuccin',
 			'nvim-tree/nvim-web-devicons',
 		},
 		opts = {
@@ -34,8 +34,9 @@ return {
 				lualine_x = {
 					{
 						function()
-							local ok, ollama = pcall(require, 'ollama')
-							if not ok then return '' end
+							-- only look at ollama if it's already loaded; requiring it here would defeat its lazy-loading
+							local ollama = package.loaded['ollama']
+							if not ollama then return '' end
 
 							local status = ollama.status()
 							if status == 'IDLE' then
@@ -46,9 +47,8 @@ return {
 						end,
 
 						cond = function()
-							local ok, ollama = pcall(require, 'ollama')
-							if not ok then return false end
-							return package.loaded['ollama'] and ollama.status ~= nil
+							local ollama = package.loaded['ollama']
+							return ollama ~= nil and ollama.status ~= nil
 						end
 					},
 				},

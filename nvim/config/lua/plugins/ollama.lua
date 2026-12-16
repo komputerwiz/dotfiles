@@ -13,11 +13,11 @@ return {
 
 	keys = {
 		-- NOTE: <C-u> is important for selections to work properly
-		{ '<LocalLeader>oo', ":<C-u>lua require('ollama').prompt()<CR>", mode = { 'n', 'v' }, desc = 'Ollama prompt' },
-		{ '<LocalLeader>og', ":<C-u>lua require('ollama').prompt('Generate_Code')<CR>", mode = { 'n', 'v' }, desc = 'Ollama generate code' },
+		{ '<Leader>ao', ":<C-u>lua require('ollama').prompt()<CR>", mode = { 'n', 'v' }, desc = 'Ollama prompt' },
+		{ '<Leader>ag', ":<C-u>lua require('ollama').prompt('Generate_Code')<CR>", mode = { 'n', 'v' }, desc = 'Ollama generate code' },
 	},
 
-	--@type Ollama.Config
+	---@type Ollama.Config
 	opts = {
 		model = 'lfm2',
 		-- url = 'http://127.0.0.1:11434',

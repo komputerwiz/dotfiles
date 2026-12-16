@@ -24,8 +24,22 @@ require('lazy').setup({
 	install = {
 		-- install missing plugins on startup
 		missing = true,
-		-- colorscheme that will be used when installing plugins.
-		colorscheme = { 'habamax' },
+		-- colorscheme that will be used when installing plugins (before remaining config is loaded)
+		-- 'habamax' is auto-appended by lazy.nvim and will be used if catppuccin isn't installed yet
+		colorscheme = { 'catppuccin-nvim' },
+	},
+	performance = {
+		rtp = {
+			-- oil.nvim replaces netrw; the rest are unused
+			disabled_plugins = {
+				'gzip',
+				'netrwPlugin',
+				'tarPlugin',
+				'tohtml',
+				'tutor',
+				'zipPlugin',
+			},
+		},
 	},
 	checker = {
 		-- automatically check for plugin updates on startup
