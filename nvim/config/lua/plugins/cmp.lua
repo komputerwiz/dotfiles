@@ -9,6 +9,7 @@ return {
 			'hrsh7th/cmp-path',
 			'saadparwaiz1/cmp_luasnip',
 			'L3MON4D3/LuaSnip',
+			{ dir = vim.fn.stdpath('config') .. '/local/cmp-minutes', name = 'cmp-minutes' },
 		},
 		config = function()
 			local cmp = require('cmp')
@@ -26,6 +27,10 @@ return {
 					cmp.abort()
 				end
 			end
+
+
+			cmp.register_source('hugo_relref', require('cmp_hugo_relref').new())
+			cmp.register_source('callsigns', require('cmp_callsigns').new())
 
 
 			cmp.setup({
@@ -94,6 +99,21 @@ return {
 					{ name = 'buffer' },
 					{ name = 'dictionary', keyword_length = 2 },
 				}),
+			})
+
+			-- filetype-specific config
+			cmp.setup.filetype('markdown', {
+				sources = cmp.config.sources({
+					{ name = 'hugo_relref' },
+					{ name = 'callsigns' },
+					{ name = 'nvim_lsp' },
+					{ name = 'luasnip' },
+				}, {
+					{ name = 'path' },
+				}, {
+					{ name = 'buffer' },
+					{ name = 'dictionary', keyword_length = 2 },
+				})
 			})
 
 			cmp.setup.cmdline('/', {
