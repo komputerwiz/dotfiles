@@ -47,6 +47,7 @@ editor = "vim"
 # 80 - misc software and plugins
 #
 # - claude
+# - nvim
 # - rustup
 # - tt
 # - vim
@@ -472,7 +473,11 @@ depends = ["updater"]
 # }}}
 # nvim {{{
 
+[nvim]
+depends = ["updater"]
+
 [nvim.files]
+"nvim/update.sh" = "~/.config/update.d/80-nvim.sh"
 "nvim/config" = { target = "~/.config/nvim", type = "symbolic" }
 "nvim/system.vim" = "~/.config/nvim/plugin/system.vim"
 
