@@ -8,61 +8,76 @@ editor = "vim"
 # }}}
 # {{{ global updater and config loader priorities
 #
+# The numeric prefix of a deployed file sets its order: update scripts in `~/.config/update.d` run in lexical order, and
+# shell init files (bash `env.d`/`rc.d`, fish `conf.d`, zsh `env.d`/`rc.d`/`bundles.d`, nushell `autoload`, powershell
+# `rc.d`) are sourced in lexical order. Unprefixed names sort after every number, so always give files a prefix.
+# "update" lists update.d scripts; "loading" lists shell init files.
+#
+# 00 - earliest overrides
+#
+# - loading: host environment overrides (ripper), oh-my-zsh bundle
+#
 # 10 - distro system package managers
 #
-# - apt
-# - homebrew
-# - pacman
+# - update: apt, homebrew, pacman
+# - loading: homebrew (puts brew on PATH), chocolatey, docker helpers, vscode shell integration
 #
-# 15 third-party system package managers and software sources
+# 15 - third-party system package managers and software sources
 #
-# - aur
-# - nix
+# - update: aur, nix
 #
-# 20 - system containerized app managers
+# 19 - hooks that must follow every system package update
 #
-# - flatpak
-# - snap
+# - update: sync-efi (nymbus)
+#
+# 20 - system containerized app managers and base environment variables
+#
+# - update: flatpak, snap, docker and incus guests (nymbus)
+# - loading: editor, fzf, gem, macos, vivid, zsh history-substring-search keybindings
 #
 # 30 - user environment config
 #
-# - aliases (loading)
-# - dotfiles
+# - update: dotfiles (pull and deploy)
+# - loading: aliases
 #
 # 40 - runtime version managers
 #
-# - mise
+# - update: mise, rustup
+# - loading: mise
 #
-# 50 - user package managers
+# 50 - user package managers and directory-aware tools
 #
-# - npm-global
+# - update: npm-global
+# - loading: direnv, zoxide (zsh env and bundle)
 #
 # 60 - shell plugins
 #
-# - fish
-# - zsh
-# - atuin (update)
-# - starship (update)
+# - update: fish, zsh, atuin, starship
+#
+# 70 - tool credentials and environment
+#
+# - loading: borg, claude
 #
 # 80 - misc software and plugins
 #
-# - claude
-# - nvim
-# - rustup
-# - tt
-# - vim
-# - ytdl
+# - update: claude, nvim, vim, ytdl
+# - loading: rustup (CARGO_HOME etc.), tt, zsh core bundle
+#
+# 85 - late zsh bundles
+#
+# - loading: history-substring-search (only when atuin isn't used)
 #
 # 90 - late-binding shell environment
 #
-# - atuin (loading)
-# - fzf (loading)
-# - starship (loading)
-# - zoxide (loading)
+# - loading: atuin, fzf, starship, zoxide
 #
 # 95 - re-render dotfiles that embed generated tool output (baked shell init)
 #
-# - dotfiles (redeploy)
+# - update: dotfiles (redeploy)
+#
+# 99 - final output
+#
+# - loading: dolphinsay greeting, ripper fish config
 #
 # }}}
 
@@ -109,7 +124,7 @@ depends = ["homebrew"]
 
 [macos.files]
 "macos/env.fish" = { target = "~/.config/fish/conf.d/20-macos.fish", type = "symbolic", if = "dotter.packages.fish" }
-"macos/env.zsh" = { target = "~/.zsh/env.d/macos.zsh", type = "symbolic", if = "dotter.packages.zsh" }
+"macos/env.zsh" = { target = "~/.zsh/env.d/20-macos.zsh", type = "symbolic", if = "dotter.packages.zsh" }
 
 # }}}
 
@@ -326,7 +341,7 @@ claude_code_oauth_token = ""
 [direnv.files]
 "direnv/config.toml" = "~/.config/direnv/config.toml"
 "direnv/init.bash" = { target = "~/.config/bash/rc.d/50-direnv.sh", type = "template", if = "dotter.packages.bash" }
-"direnv/init.fish" = { target = "~/.config/fish/conf.d/direnv.fish", type = "template", if = "dotter.packages.fish" }
+"direnv/init.fish" = { target = "~/.config/fish/conf.d/50-direnv.fish", type = "template", if = "dotter.packages.fish" }
 "direnv/bundle.txt" = { target = "~/.zsh/bundles.d/50-direnv.txt", type = "symbolic", if = "dotter.packages.zsh" }
 
 # }}}
@@ -380,7 +395,7 @@ duplicity_target_url = "sftp://matthew@nymbus.home.komputerwiz.net//mnt/zfs/orca
 [gem.files]
 "gem/gemrc" = "~/.gemrc"
 "gem/init.fish" = { target = "~/.config/fish/conf.d/20-gem.fish", type = "template", if = "dotter.packages.fish" }
-"gem/init.zsh" = { target = "~/.zsh/env.d/gem.zsh", type = "symbolic", if = "dotter.packages.zsh" }
+"gem/init.zsh" = { target = "~/.zsh/env.d/20-gem.zsh", type = "symbolic", if = "dotter.packages.zsh" }
 
 # }}}
 # ghostty {{{
@@ -507,7 +522,7 @@ nvim_shell = "/bin/bash"
 depends = ["updater"]
 
 [rustup.files]
-"rustup/update.sh" = "~/.config/update.d/80-rustup.sh"
+"rustup/update.sh" = "~/.config/update.d/40-rustup.sh"
 "rustup/env.bash" = { target = "~/.config/bash/env.d/80-rustup.sh", type = "template", if = "dotter.packages.bash" }
 "rustup/env.fish" = { target = "~/.config/fish/conf.d/80-rustup.fish", type = "template", if = "dotter.packages.fish" }
 "rustup/env.zsh" = { target = "~/.zsh/env.d/80-rustup.zsh", type = "template", if = "dotter.packages.zsh" }
