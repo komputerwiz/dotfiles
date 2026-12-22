@@ -1,0 +1,61 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+{{#if opencode_tamu}}
+	"model": "tamu/claude-sonnet-5-5",
+	"agent": {
+		"plan": { "model": "tamu/claude-opus-5-5", "variant": "medium" },
+		"build": { "model": "tamu/claude-sonnet-5-5", "variant": "medium" },
+		"explore": { "model": "tamu/claude-haiku-5-5" },
+		"general": { "model": "tamu/claude-sonnet-5-5", "variant": "medium" },
+		"title": { "model": "tamu/claude-haiku-5-5" },
+	},
+{{/if}}
+	"permission": {
+		"bash": {
+			"*": "allow",
+			"git push*": "ask",
+			"rm -rf *": "ask",
+			"rm -r *": "ask",
+			"sudo *": "ask",
+			"brew install *": "ask",
+		}
+	},
+	"provider": {
+{{#if opencode_ollama_models}}
+		"ollama": {
+			"npm": "@ai-sdk/openai-compatible",
+			"name": "Ollama (local)",
+			"options": {
+				"baseURL": "http://localhost:11434/v1",
+			},
+			"models": {
+{{#each opencode_ollama_models}}
+				"{{id}}": { "name": "{{name}}", "limit": { "context": {{context}}, "output": {{output}} } },
+{{/each}}
+			},
+		},
+{{/if}}
+{{#if opencode_tamu}}
+		"tamu": {
+			"npm": "@ai-sdk/openai-compatible",
+			"name": "TAMU AI Gateway",
+			"options": {
+				"baseURL": "https://gateway.api.tamu.ai/v1",
+			},
+			"models": {
+				"claude-opus-5-5": { "name": "Claude Opus 5.5", "reasoning": true, "cost": { "input": 4, "output": 20 }, "limit": { "context": 1000000, "output": 128000 } },
+				"claude-sonnet-5-5": { "name": "Claude Sonnet 5.5", "reasoning": true, "cost": { "input": 2, "output": 10 }, "limit": { "context": 1000000, "output": 128000 } },
+				"claude-haiku-5-5": { "name": "Claude Haiku 5.5", "reasoning": true, "cost": { "input": 0.1, "output": 0.5 }, "limit": { "context": 1000000, "output": 128000 } },
+				"gpt-6.2-astra": { "name": "GPT-6.2 Astra", "reasoning": true, "cost": { "input": 8.8, "output": 44 }, "limit": { "context": 1050000, "output": 128000 } },
+				// "gpt-6.3-astra": { "name": "GPT-6.3 Astra", "reasoning": true, "limit": { "context": 1050000, "output": 128000 } },
+				"gpt-6.2-sol": { "name": "GPT-6.2 Sol", "reasoning": true, "cost": { "input": 2.2, "output": 11 }, "limit": { "context": 1050000, "output": 128000 } },
+				"gpt-6-luna": { "name": "GPT-6 Luna", "reasoning": true, "cost": { "input": 0.11, "output": 0.55 }, "limit": { "context": 1050000, "output": 128000 } },
+				"gemini-4-carbon": { "name": "Gemini 4 Carbon", "reasoning": true, "cost": { "input": 4.4, "output": 22 }, "limit": { "context": 1048576, "output": 65536 } },
+				"gemini-4-hydrogen": { "name": "Gemini 4 Hydrogen", "reasoning": true, "cost": { "input": 1.65, "output": 8.25 }, "limit": { "context": 1048576, "output": 65536 } },
+				"Laguna-S-2.1": { "name": "Poolside Laguna S 2.1", "id": "poolside/Laguna-S-2.1", "cost": { "input": 0.12, "output": 0.5 }, "limit": { "context": 1048576, "output": 8192 } },
+				"Ornith-1.5-397B": { "name": "Ornith 1.5 397B", "id": "ornith-ai/Ornith-1.5-397B", "cost": { "input": 0.5, "output": 3.6 }, "limit": { "context": 262144, "output": 32768 } },
+			}
+		},
+{{/if}}
+	},
+}

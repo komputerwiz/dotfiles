@@ -65,6 +65,7 @@ packages = [
 	# "neovide",
 	# "npm",
 	# "nvim",
+	# "opencode",
 	# "php-dev",
 	# "pyv",
 	# "rustup",
@@ -103,6 +104,7 @@ packages = [
 # nvim_python3 = "/usr/bin/python3"
 # nvim_ruby = "/usr/bin/neovim-ruby-host"
 # nvim_shell = "/bin/bash"
+# opencode_ollama_models = [{ id = "gemma4:31b", name = "gemma4", context = 262144, output = 32768 }]
 # rustup_home = "$HOME/.local/opt/rustup"
 # tailscale_sudo = "sudo"
 # zoxide_command = "z"

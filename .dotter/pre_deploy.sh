@@ -51,6 +51,9 @@ echo "warning: package 'powershell' is enabled but 'pwsh' was not found in PATH"
 {{#if dotter.packages.nvim}}{{#unless (is_executable "nvim")}}
 echo "warning: package 'nvim' is enabled but 'nvim' was not found in PATH" >&2
 {{/unless}}{{/if}}
+{{#if dotter.packages.opencode}}{{#unless (is_executable "opencode")}}
+echo "warning: package 'opencode' is enabled but 'opencode' was not found in PATH" >&2
+{{/unless}}{{/if}}
 {{#if dotter.packages.starship}}{{#unless (is_executable "starship")}}
 echo "warning: package 'starship' is enabled but 'starship' was not found in PATH" >&2
 {{/unless}}{{/if}}

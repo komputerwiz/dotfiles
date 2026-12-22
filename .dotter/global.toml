@@ -502,6 +502,18 @@ nvim_ruby = "/usr/bin/neovim-ruby-host"
 nvim_shell = "/bin/bash"
 
 # }}}
+# opencode {{{
+
+[opencode.files]
+"opencode/opencode.jsonc" = { target = "~/.config/opencode/opencode.jsonc", type = "template" }
+
+[opencode.variables]
+# local models to offer, set per host: { id, name, context, output }; empty omits the ollama provider
+opencode_ollama_models = []
+# TAMU AI Gateway provider and default models (run `opencode auth login` once to store the key)
+opencode_tamu = false
+
+# }}}
 # php-dev {{{
 
 [php-dev.files]

@@ -65,6 +65,7 @@ packages = [
 	# "neovide",
 	# "npm",
 	"nvim",
+	# "opencode",
 	# "php-dev",
 	# "pyv",
 	# "rustup",
